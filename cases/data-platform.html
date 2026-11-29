@@ -280,7 +280,8 @@ main.col{padding-bottom:96px}
   .board{grid-template-columns:1fr;border-radius:20px;height:auto}
   .bdet{height:440px}
   .bwd>div{grid-template-columns:1fr;gap:2px}
-  .bm{grid-template-columns:1fr 1fr}
+  .bm{grid-template-columns:1fr 1fr;height:auto;gap:12px 16px}
+  .bm b{font-size:20px}
   .bp{padding:20px}
   .chain .r,.chain.k2 .r{grid-template-columns:1fr;gap:4px}
   .chain .h{display:none}
@@ -291,7 +292,9 @@ main.col{padding-bottom:96px}
   .vbar .gain{font-size:12px}
   .vchain li:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-22px;width:1.5px;height:16px}
   .vchain li:not(:last-child)::before{right:auto;left:21px;top:auto;bottom:-22px;margin-top:0;transform:rotate(135deg)}
-  .sr{grid-template-columns:48px 1fr auto;gap:8px}
+  .sr{grid-template-columns:40px 1fr 112px;gap:8px}
+  .so{text-align:right}
+  .sr.sh span:last-child{text-align:right}
   .ar em{font-size:12px;padding:2px 8px}
   .si{padding:10px 12px;gap:10px}
   .si b{font-size:22px}
@@ -411,7 +414,7 @@ main.col{padding-bottom:96px}
         </div>
         <div class="bp" role="tabpanel" id="p-cons" aria-labelledby="t-cons" aria-hidden="true" inert>
           <div class="bt">Потребители у шапки</div>
-          <div class="bm"><div><b>0,1–0,4 млн ₽</b><span>в год потенциал</span></div><div><b>внедрено</b><span>после разбора инцидента</span></div><div><b>в плане</b><span>замер изменений с проверкой</span></div></div>
+          <div class="bm"><div><b>0,1–0,4 млн ₽</b><span>в год потенциал</span></div><div><b>внедрено</b><span>после разбора инцидента</span></div></div>
           <dl class="bwd"><div><dt>Находка</dt><dd>Ссылку на потребителей искали внизу карточки. При изменении данных владелец не нашёл, кого предупредить.</dd></div><div><dt>Гипотеза</dt><dd>Если потребители видны у шапки, владелец предупредит всех до изменения данных.</dd></div><div><dt>Решение</dt><dd>Поднял потребителей к шапке. Сначала задачу отложили из-за бэкенда, внедрили после разбора инцидента.</dd></div><div><dt>Метрика</dt><dd>Доля изменений с проверкой потребителей. Клики по блоку тут ничего не скажут: важен предотвращённый риск.</dd></div></dl>
         </div>
         <div class="bp" role="tabpanel" id="p-chan" aria-labelledby="t-chan" aria-hidden="true" inert>
