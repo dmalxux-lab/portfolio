@@ -121,6 +121,9 @@ img{display:block;max-width:100%}
 /* компонент помещается целиком и по высоте: нижнее растворение не нужно */
 .stage-in.whole::before,.stage-in.whole::after{display:none}
 @media(hover:hover){.vcard:hover .frag.front{transform:translateY(-4px)}}
+/* метрика в списке проектов: рост со стрелкой */
+.nav .up{display:inline-flex;align-items:center;gap:2px;font-weight:600;color:var(--accent);white-space:nowrap}
+.nav .up svg{width:12px;height:12px}
 .v-cap{padding:24px 24px 28px}
 .v-cap b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .v-cap span{display:block;margin-top:4px;font-size:16px;color:var(--ink-2)}
@@ -284,7 +287,7 @@ img{display:block;max-width:100%}
         <div class="me-role">Продуктовый дизайнер</div>
       </div>
     </div>
-    <p class="me-text">Ставлю дизайн-процесс там, где его не было. Исследование, проектирование, метрики</p>
+    <p class="me-text">Нахожу, где пользователи теряют время, довожу решения до релиза и меряю эффект: в продуктовых метриках и в деньгах</p>
     <div class="me-links">
       <a class="ic" href="mailto:dmalxux@gmail.com" aria-label="Почта"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
       <a class="ic" href="https://t.me/dmalxux" aria-label="Телеграм"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4 6 6 4-16-18 7 4 2 2 6 3-4"/></svg></a>
@@ -294,7 +297,7 @@ img{display:block;max-width:100%}
   </div>
 
   <nav class="nav" aria-label="Проекты">
-    <a href="#data-platform" class="t-dp"><span class="logo"><img src="assets/logos/products/data-platform.png" alt=""></span><span class="t">Data Platform</span><span class="y">2026</span><span class="d">Каталог, lineage и качество данных</span></a>
+    <a href="#data-platform" class="t-dp"><span class="logo"><img src="assets/logos/products/data-platform.png" alt=""></span><span class="t">Data Platform</span><span class="y">2026</span><span class="d">Каталог данных <span class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>33,7% аудитории</span></span></a>
     <a href="#service-e" class="t-se"><span class="logo"><img src="assets/logos/products/service-e.png" alt=""></span><span class="t">Service E</span><span class="y">2026</span><span class="d">Подписание и шифрование документов</span></a>
     <a href="#crm" class="t-crm"><span class="logo"><img src="assets/logos/products/crm.png" alt=""></span><span class="t">CRM Platform</span><span class="y">2023</span><span class="d">Карточка клиента на сотни открытий за смену</span></a>
     <a href="#card" class="t-card"><span class="logo"><img src="assets/logos/products/card.svg" alt=""></span><span class="t">Card Platform</span><span class="y">2022</span><span class="d">Карты клиента в одном окне поддержки</span></a>
@@ -308,7 +311,7 @@ img{display:block;max-width:100%}
     <a class="sb" href="https://t.me/bylayers"><img src="assets/logos/channels/bylayers.jpg" alt=""><span><b>По слоям</b><small>Дизайн внутренних систем</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     <a class="sb" href="https://t.me/ui_storage"><img src="assets/logos/channels/ui_storage.jpg" alt=""><span><b>UI Storage</b><small>Референсы data-продуктов</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </div>
-  <div class="side-foot">Алексеенко ©2026 · <a href="index-en.html" hreflang="en" lang="en">English version</a></div>
+  <div class="side-foot">Алексеенко ©2026</div>
 </aside>
 
 <main class="feed">
@@ -324,14 +327,14 @@ img{display:block;max-width:100%}
           <img class="frag" src="assets/vignettes/n-dp-tree.png" style="--w:464;--k:1.4;left:23%;top:8%" alt="">
           </div>
         </div>
-        <div class="v-cap"><b>Поиск и профилирование</b><span>Есть ли нужные данные и можно ли им доверять</span></div>
+        <div class="v-cap"><b>Поиск стал измеримым</b><span>Копирование имени показало, чем закончился поиск</span></div>
       </a>
       <a class="vcard" href="cases/data-platform.html">
         <div class="stage"><div class="stage-in">
           <img class="frag front bare" src="assets/vignettes/n-dp-lineage-group.png" style="--w:629;--k:1.87;left:2%;top:15%" alt="">
           </div>
         </div>
-        <div class="v-cap"><b>Lineage и качество данных</b><span>Встроены в карточку объекта, без отдельного инструмента</span></div>
+        <div class="v-cap"><b>Фильтры Lineage</b><span>Два варианта проверил тестом кликов</span></div>
       </a>
     </div>
   </section>
@@ -469,7 +472,7 @@ img{display:block;max-width:100%}
       <div><h2 class="p-title">Опыт</h2></div>
     </header>
     <div class="exp">
-      <div class="job"><img class="co" src="assets/logos/bank.png" alt=""><div><div class="role">Эксперт по дизайну продуктов и сервисов</div><div class="org">Райффайзен Банк</div><p>Пришёл с аутстаффа, прошёл грейды мидла и сеньора. Единственный дизайнер на четырёх операционных продуктах, каждый вёл от исследования до релиза.</p></div><div class="when">Авг 2022 — по настоящее время</div></div>
+      <div class="job"><img class="co" src="assets/logos/bank.png" alt=""><div><div class="role">Эксперт по дизайну продуктов и сервисов</div><div class="org">Райффайзен Банк</div><p>Пришёл с аутстаффа, прошёл грейды мидла и сеньора. Единственный дизайнер на четырёх операционных продуктах, каждый вёл от исследования до релиза. В каталоге данных выстроил продуктовую аналитику: воронки, опросы, оценку эффекта в часах и деньгах.</p></div><div class="when">Авг 2022 — по настоящее время</div></div>
       <div class="job"><img class="co" src="assets/logos/chulakov.png" alt=""><div><div class="role">Дизайнер интерфейсов</div><div class="org">Студия Олега Чулакова</div><p>Экспертная оценка банковских приложений по трём осям: UX, UI и Human.</p></div><div class="when">Мар — Апр 2022</div></div>
       <div class="job"><img class="co" src="assets/logos/freelance.png" alt=""><div><div class="role">Дизайнер интерфейсов</div><div class="org">Фриланс</div><p>Весь цикл в одиночку: анализ, структура, интерфейс, вёрстка.</p></div><div class="when">Янв 2021 — Мар 2022</div></div>
       <div class="job"><img class="co" src="assets/logos/upakuem.png" alt=""><div><div class="role">До дизайна</div><div class="org">Менеджмент, маркетинг</div><p>Отсюда привычка считать деньги и говорить с бизнесом на его языке.</p></div><div class="when">2019 — 2021</div></div>

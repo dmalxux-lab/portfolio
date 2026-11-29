@@ -71,6 +71,7 @@ img{display:block;max-width:100%}
 .steps .t{font-weight:600}
 .steps .w{margin-top:2px;font-size:15px;color:var(--ink-2)}
 .steps{padding:0}
+.steps.plain li{grid-template-columns:1fr}
 
 /* артефакты: сетка превью, клик открывает кадр */
 .arts{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -97,6 +98,151 @@ img{display:block;max-width:100%}
 .num{background:var(--soft);border-radius:20px;padding:24px}
 .num .big{font-size:32px;font-weight:700;letter-spacing:-.035em;line-height:1;white-space:nowrap}
 .num .d{margin-top:12px;font-size:14px;color:var(--ink-2);line-height:1.45}
+.nums.n2,.nums.n4{grid-template-columns:repeat(2,1fr)}
+
+/* цепочка «боль → решение → метрика»: строки без карточек, как у списка решений */
+.chain{margin-top:24px;border-top:1px solid var(--line)}
+.chain .r{display:grid;grid-template-columns:184px 1fr 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chain.k2 .r{grid-template-columns:184px 1fr}
+.chain .h{padding:12px 0;font-size:13px;color:var(--ink-3)}
+.chain .s{font-weight:600}
+.chain .p{color:var(--ink-2)}
+
+/* было / сделал и воронка поиска */
+.ba{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bc,.fun{background:var(--soft);border-radius:20px;padding:24px}
+.k{font-size:13px;color:var(--ink-3)}
+.sec .bc p{margin-top:8px;font-size:15px;color:var(--ink)}
+.fun{margin-top:12px;display:grid;gap:16px}
+.fh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.fh .k{font-size:15px;font-weight:600;color:var(--ink)}
+.fs{font-size:14px;color:var(--ink-2);white-space:nowrap}
+.fs b{font-weight:600;color:var(--ink)}
+.fun .l{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--ink-2)}
+.fun .v{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fun .bar{margin-top:8px;height:12px;border-radius:6px;background:var(--tint)}
+.fun .bar i{display:block;height:100%;border-radius:6px;background:var(--accent)}
+.fun .cap{margin-top:0}
+
+/* табло решений: слева главная цифра каждого решения, справа подробности одной высоты */
+.board{margin-top:12px;display:grid;grid-template-columns:272px 1fr;gap:8px;background:var(--soft);border-radius:24px;padding:8px}
+.bnav{display:flex;flex-direction:column;gap:4px}
+.bi{display:grid;grid-template-columns:1fr;gap:2px;flex:1;align-content:center;text-align:left;padding:10px 16px;border:0;border-radius:16px;background:transparent;font:inherit;color:var(--ink-2);cursor:pointer;transition:background .2s}
+@media(hover:hover){.bi:hover{background:rgba(255,255,255,.6)}}
+.bi[aria-selected="true"]{background:var(--paper);box-shadow:0 1px 2px rgba(15,16,21,.06)}
+.bn{font-size:13px;color:var(--ink-3)}
+.bh{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.bl{font-size:13px;line-height:1.35}
+.board{height:528px}
+.bdet::after{content:"";position:absolute;left:0;right:12px;bottom:0;height:24px;border-radius:0 0 16px 16px;background:linear-gradient(rgba(255,255,255,0),var(--paper));pointer-events:none}
+.bdet{position:relative;background:var(--paper);border-radius:16px;min-height:0}
+.bp{position:absolute;inset:0;overflow-y:auto;padding:24px;visibility:hidden;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
+.bp.on{visibility:visible}
+.bt{font-size:16px;font-weight:600}
+.bm{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:104px;padding:16px;border-radius:12px;background:var(--soft);align-content:center}
+.bm b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.bm span{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.bwd{margin-top:24px;display:grid;gap:16px}
+.bwd>div{position:relative;display:grid;grid-template-columns:120px 1fr;gap:16px;padding-left:20px}
+.bwd>div::before{content:"";position:absolute;z-index:1;left:0;top:7px;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink-3);background:var(--paper)}
+.bwd>div:not(:last-child)::after{content:"";position:absolute;left:3.25px;top:11px;bottom:-27px;width:1.5px;background:var(--line)}
+.bwd>div:last-child::before{background:var(--accent);box-shadow:none}
+.bwd dt{padding-top:1px}
+.bwd dt{font-size:13px;color:var(--ink-3)}
+.bwd dd{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+/* схема ViewRule */
+.arch .bc>p{margin-top:12px;font-size:14px;color:var(--ink-2)}
+.tree{margin-top:12px;display:grid;gap:8px;justify-items:start}
+.node{padding:4px 10px;border-radius:8px;background:var(--paper);font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.kids{display:flex;flex-wrap:wrap;gap:6px;margin-left:12px;padding-left:12px;border-left:1.5px solid var(--line)}
+.kids span{padding:4px 8px;border-radius:6px;background:var(--paper);font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-2)}
+.grp{margin-left:12px;padding:12px;border-radius:12px;background:var(--tint);border:1.5px solid var(--tint-2)}
+.gh{font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.gh small{display:block;margin-top:2px;font:400 12px/1.4 Manrope,system-ui,sans-serif;color:var(--ink-3)}
+.grp .kids{margin:8px 0 0;padding:0;border-left:0}
+.cmp [data-l]::before{content:attr(data-l);display:none;font-size:12px;color:var(--ink-3)}
+/* схема ценности: время одной проверки и формула денег */
+.vsch{margin-top:24px;display:grid;gap:12px}
+.vblk{background:var(--soft);border-radius:20px;padding:24px}
+.vh{font-size:15px;font-weight:600}
+.vrow{margin-top:16px;display:grid;grid-template-columns:56px 1fr 176px;gap:6px 16px;align-items:center}
+.vl{font-size:13px;color:var(--ink-3)}
+.vbar{display:flex;height:40px;border-radius:10px;overflow:hidden}
+.vbar span{display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.vbar .old{background:var(--tint-2);color:var(--ink)}
+.vbar .new{background:var(--accent);color:#fff}
+.vbar .gain{border:1.5px dashed var(--accent);border-left:0;border-radius:0 10px 10px 0;color:var(--accent)}
+.vn{font-size:12px;line-height:1.35;color:var(--ink-3)}
+.vf{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vf i{font-style:normal;font-size:18px;color:var(--ink-3)}
+.vt{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;background:var(--paper);font-size:12px;line-height:1.3;color:var(--ink-2)}
+.vt b{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vt.mid{background:var(--tint)}
+.vt.res{background:var(--ink);color:rgba(255,255,255,.7)}
+.vt.res b{font-size:24px;color:#fff}
+/* тултип у заголовка */
+.hq{position:relative;display:flex;align-items:center;gap:4px}
+.tip{display:inline-flex}
+.tip-b{width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink-3);cursor:help;transition:background .2s,color .2s}
+.tip-b svg{width:18px;height:18px}
+@media(hover:hover){.tip-b:hover{background:var(--soft);color:var(--ink)}}
+.tip-t{position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;width:min(340px,100%);padding:12px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;pointer-events:none}
+.tip:hover .tip-t,.tip:focus-within .tip-t{opacity:1;visibility:visible}
+/* сценарии: частота проверок → деньги */
+.scen{margin-top:16px;display:grid;gap:8px}
+.sr{display:grid;grid-template-columns:120px 1fr 184px;align-items:center;gap:16px}
+.si{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:12px 16px}
+.si b{min-width:20px;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.si span{font-size:13px;line-height:1.35;color:var(--ink-2)}
+.ar{position:relative;display:block;height:1.5px;background:var(--ink-3)}
+.ar em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px 10px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-style:normal;font-size:13px;white-space:nowrap;color:var(--ink-2)}
+.sr.base .ar em{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent);font-weight:600}
+.ar::after{content:"";position:absolute;right:0;top:50%;width:8px;height:8px;border-top:1.5px solid var(--ink-3);border-right:1.5px solid var(--ink-3);transform:translateY(-50%) rotate(45deg)}
+.so b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.so span{display:block;margin-top:2px;font-size:13px;color:var(--ink-2)}
+.sr.base .si{background:var(--tint)}
+.sr.sh{font-size:13px;color:var(--ink-3)}
+.sr.sh .ah{text-align:center}
+.sr.base .ar,.sr.base .ar::after{background:var(--accent);border-color:var(--accent)}
+.sr.base .ar::after{background:none}
+/* сводка эффекта стеклом поверх обложки */
+.cov{position:relative;padding-bottom:68px}
+.cov .hero-n{position:absolute;left:24px;right:24px;bottom:68px;margin:0;transform:translateY(50%)}
+.cov .hero-n .num{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(15,16,21,.08)}
+/* ценность на первом экране и цепочка метода */
+.hero-n{margin-top:32px}
+.hero-n .big{font-size:28px}
+.vchain{margin-top:24px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:32px}
+.vchain li{position:relative;display:flex;flex-direction:column;background:var(--soft);border-radius:16px;padding:16px}
+.vchain .d{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.vchain .f{display:block;margin-top:auto;padding-top:12px;font-size:12px;line-height:1.35;color:var(--ink-3)}
+.vchain li:last-child .d{color:rgba(255,255,255,.75)}
+.vchain li:last-child .f{color:rgba(255,255,255,.55)}
+.vchain li:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:16px;height:1.5px;background:var(--ink-3)}
+.vchain li:not(:last-child)::before{content:"";position:absolute;right:-24px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-top:1.5px solid var(--ink-3);border-right:1.5px solid var(--ink-3);transform:rotate(45deg)}
+.vchain .k{display:block;font-size:13px;color:var(--ink-3)}
+.vchain b{display:block;margin-top:8px;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.vchain li:last-child{background:var(--ink);color:#fff;padding:20px}
+.vchain li:last-child .k{color:rgba(255,255,255,.6)}
+.vchain li:last-child b{font-size:34px;letter-spacing:-.035em}
+/* расчёт в деньгах */
+.sec h3{margin-top:40px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.quote{margin:16px 0 0;padding:24px;background:var(--tint);border-radius:20px;font-size:18px;line-height:1.45;letter-spacing:-.01em}
+.quote span{display:block;margin-top:8px;font-size:13px;letter-spacing:0;color:var(--ink-3)}
+.path{margin-top:8px;padding-left:20px;font-size:15px}
+.path li+li{margin-top:4px}
+.calc.as .r{grid-template-columns:184px 96px 1fr}
+.calc.as .r>:not(:first-child){text-align:left}
+.calc.as .r>:last-child{color:var(--ink-2)}
+.nums.money .big{font-size:28px}
+
+.calc{margin-top:24px;border-top:1px solid var(--line);font-size:15px}
+.calc .r{display:grid;grid-template-columns:1fr 136px 136px;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.calc .r>:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.calc .h{font-size:13px;color:var(--ink-3)}
+.calc .tot{font-weight:600;border-bottom:0}
+.formula{margin-top:24px;background:var(--soft);border-radius:20px;padding:24px;font-size:15px;color:var(--ink-2)}
+.formula b{display:block;margin-bottom:4px;font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* следующий кейс */
 .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;margin-top:96px;background:var(--soft);border-radius:24px;overflow:hidden;transition:background .25s var(--ease)}
@@ -130,7 +276,41 @@ main.col{padding-bottom:96px}
   .plate{padding:12px;gap:12px;border-radius:20px}
   .plate img{border-radius:8px}
   .arts{grid-template-columns:1fr 1fr}
-  .nums{grid-template-columns:1fr}
+  .nums,.nums.n2,.nums.n4{grid-template-columns:1fr}
+  .board{grid-template-columns:1fr;border-radius:20px;height:auto}
+  .bdet{height:440px}
+  .bwd>div{grid-template-columns:1fr;gap:2px}
+  .bm{grid-template-columns:1fr 1fr}
+  .bp{padding:20px}
+  .chain .r,.chain.k2 .r{grid-template-columns:1fr;gap:4px}
+  .chain .h{display:none}
+  .vchain{grid-template-columns:1fr;gap:28px}
+  .vblk{padding:16px}
+  .vrow{grid-template-columns:1fr}
+  .vn{grid-column:1}
+  .vbar .gain{font-size:12px}
+  .vchain li:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-22px;width:1.5px;height:16px}
+  .vchain li:not(:last-child)::before{right:auto;left:21px;top:auto;bottom:-22px;margin-top:0;transform:rotate(135deg)}
+  .sr{grid-template-columns:48px 1fr auto;gap:8px}
+  .ar em{font-size:12px;padding:2px 8px}
+  .si{padding:10px 12px;gap:10px}
+  .si b{font-size:22px}
+  .so b{font-size:18px}
+  .cov{padding-bottom:0}
+  .cov .hero-n{position:static;margin-top:12px;transform:none}
+  .cov .hero-n .num{background:var(--soft);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none}
+  .cmp [data-l]::before{display:block;margin-top:4px}
+  .ba{grid-template-columns:1fr}
+  .fh{flex-direction:column;gap:4px}
+  .calc .r{grid-template-columns:1fr auto;gap:2px 16px}
+  .calc .r>:first-child{grid-column:1 / -1}
+  .calc .r>:nth-child(2){text-align:left;color:var(--ink-3)}
+  .calc.as .r{grid-template-columns:1fr auto}
+  .calc.as .r>:first-child{grid-column:auto}
+  .calc.as .r.h{display:none}
+  .calc.as .r>:nth-child(2){text-align:right;color:var(--ink)}
+  .calc.as .r>:last-child{grid-column:1 / -1;font-size:14px}
+  .quote{font-size:16px;padding:20px}
   .next{margin-top:64px;grid-template-columns:1fr}
   .next .pv{order:-1;min-height:220px}
   .next .txt{padding:24px}
@@ -149,7 +329,7 @@ main.col{padding-bottom:96px}
 <main class="col">
   <section class="hero rv">
     <h1>Data Platform</h1>
-    <p class="lead">Внутренняя платформа данных без метрик, с интерфейсом, который нарушал эвристики и грузил пользователя. Я не просто перерисовал экраны, а внедрил в команду продуктовый подход.</p>
+    <p class="lead">Внутренний каталог данных банка, 1&nbsp;300 пользователей в месяц. Ищу, где пользователи теряют время, и считаю, сколько стоит решение: в продуктовых метриках и в деньгах.</p>
     <dl class="facts">
       <div><dt>Роль</dt><dd>Продуктовый дизайнер, Design Ops</dd></div>
       <div><dt>Формат</dt><dd>Продукт в штате</dd></div>
@@ -158,40 +338,100 @@ main.col{padding-bottom:96px}
     </dl>
   </section>
 
-  <section class="sec rv">
+  <section class="sec rv cov">
     <img class="cover" src="../covers/data-platform.png" alt="Data Platform, интерфейс платформы данных">
+    <div class="nums hero-n">
+      <div class="num"><div class="big">5–22 млн ₽</div><div class="d">В год потенциал внедрённых решений по рыночной цене часа</div></div>
+      <div class="num"><div class="big">+33,7%</div><div class="d">Аудитория за 10 месяцев: с 970 до 1&nbsp;297 пользователей в месяц</div></div>
+      <div class="num"><div class="big">26%</div><div class="d">Поисков заканчиваются копированием имени в работу</div></div>
+    </div>
   </section>
 
   <section class="sec rv">
-    <h2>Подход</h2>
-    <p><b>Продукт жил в слепой зоне.</b> Провёл аудит по эвристикам Нильсена и интервью, разобрал движок ViewRule, который рисует интерфейс, и собрал карту метрик.</p>
+    <h2>Как считаю ценность</h2>
+    <p>Продукт жил в слепой зоне: метрик не было, решения принимались по ощущениям. Провёл аудит по эвристикам Нильсена и интервью, разобрал движок, который рисует интерфейс, и собрал карту метрик. Дальше каждое решение вёл по одной цепочке: находка, гипотеза, решение, метрика.</p>
   </section>
 
   <section class="sec rv">
-    <h2>Решения</h2>
-    <ol class="steps">
-      <li><span class="n">01</span><div><div class="t">Внедрил продуктовый подход</div><div class="w">Карта метрик и сбор обратной связи: решения принимаются по данным.</div></div></li>
-      <li><span class="n">02</span><div><div class="t">Сменил архитектуру интерфейса</div><div class="w">Снял нарушения эвристик, новые фичи выходят быстрее.</div></div></li>
-      <li><span class="n">03</span><div><div class="t">Проверил на людях</div><div class="w">UX-тесты и глубинные интервью до и после релиза.</div></div></li>
-    </ol>
+    <h2>Семплы данных в карточке</h2>
+    <div class="vsch">
+      <div class="vblk">
+        <div class="vh">Одна проверка незнакомой таблицы</div>
+        <div class="vrow"><span class="vl">Было</span><div class="vbar"><span class="old" style="width:100%">7,5 мин</span></div><span class="vn">SQL-клиент и пробный запрос<br>5–10 мин по интервью</span></div>
+        <div class="vrow"><span class="vl">Стало</span><div class="vbar"><span class="new" style="width:20%">1,5</span><span class="gain" style="width:80%">−6 мин на проверке</span></div><span class="vn">вкладка с примерами строк<br>в карточке объекта</span></div>
+      </div>
+    </div>
+
+    <h3>Находка</h3>
+    <p>На интервью аналитики и инженеры рассказывали одно и то же: чтобы понять незнакомую таблицу, они уходили из каталога в SQL-клиент и делали пробный запрос.</p>
+    <blockquote class="quote">«Если бы был пример — не нужно было бы делать SELECT в DBeaver. А то он ещё и лагает иногда.»</blockquote>
+    <div class="ba">
+      <div class="bc"><div class="k">Потери времени 5–10 минут</div><ol class="path"><li>Найти объект и колонки в каталоге</li><li>Открыть DBeaver или Zeppelin</li><li>Выполнить SELECT и изучить значения</li></ol></div>
+      <div class="bc"><div class="k">Стало</div><ol class="path"><li>Открыть карточку объекта</li><li>Открыть вкладку с примерами строк и решить, подходят ли данные</li></ol></div>
+    </div>
+
+    <h3>Решение</h3>
+    <p>Предложил добавить в карточку объекта отдельную вкладку с примерами строк: это другой срез данных, чем описание колонок. Человек видит реальные значения и решает, подходит ли источник, не переключаясь в другую систему. Команда внедрила.</p>
+
+    <h3 class="hq">Сколько это стоит<span class="tip"><button class="tip-b" type="button" aria-label="Как считал" aria-describedby="tip-cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></button><span class="tip-t" role="tooltip" id="tip-cost">Часы × цена часа. Цена часа 1&nbsp;590–2&nbsp;338 ₽ для ролей, которые закрывают семплы: от аналитика данных до Data Engineer. Текущие рыночные медианы × 1,5 на налоги и взносы / 160 часов.</span></span></h3>
+    <div class="scen">
+      <div class="sr sh"><span>Проверок в день</span><span class="ah">Часов в месяц</span><span>В год</span></div>
+      <div class="sr"><div class="si"><b>1</b></div><span class="ar"><em>200</em></span><div class="so"><b>3,8–5,6 млн ₽</b></div></div>
+      <div class="sr base"><div class="si"><b>3</b></div><span class="ar"><em>600</em></span><div class="so"><b>11–17 млн ₽</b></div></div>
+      <div class="sr"><div class="si"><b>5</b></div><span class="ar"><em>1&nbsp;000</em></span><div class="so"><b>19–28 млн ₽</b></div></div>
+    </div>
+
   </section>
 
   <section class="sec rv">
-    <h2>Поиск и профилирование</h2>
-    <p>Каталог отвечает на первый вопрос аналитика: есть ли нужные данные и можно ли им доверять.</p>
+    <h2>Остальные решения шли по той же цепочке</h2>
+    <div class="board">
+      <div class="bnav" role="tablist" aria-label="Решения" aria-orientation="vertical">
+        <button class="bi" type="button" role="tab" id="t-prev" aria-controls="p-prev" aria-selected="true"><span class="bn">Предпросмотр в поиске</span><span class="bh">42,7%</span></button>
+        <button class="bi" type="button" role="tab" id="t-copy" aria-controls="p-copy" aria-selected="false"><span class="bn">Кнопка копирования</span><span class="bh">26%</span></button>
+        <button class="bi" type="button" role="tab" id="t-lin" aria-controls="p-lin" aria-selected="false"><span class="bn">Фильтры Lineage</span><span class="bh">83%</span></button>
+        <button class="bi" type="button" role="tab" id="t-cons" aria-controls="p-cons" aria-selected="false"><span class="bn">Потребители у шапки</span><span class="bh">0,1–0,4 млн ₽</span></button>
+        <button class="bi" type="button" role="tab" id="t-chan" aria-controls="p-chan" aria-selected="false"><span class="bn">Общий канал</span><span class="bh">цель −30%</span></button>
+      </div>
+      <div class="bdet">
+        <div class="bp on" role="tabpanel" id="p-prev" aria-labelledby="t-prev">
+          <div class="bt">Предпросмотр в поиске</div>
+          <div class="bm"><div><b>42,7%</b><span>открытий через предпросмотр</span></div><div><b>31,4%</b><span>отсеивают без карточки</span></div><div><b>0,6–2,8 млн ₽</b><span>в год потенциал</span></div></div>
+          <dl class="bwd"><div><dt>Находка</dt><dd>Объект проверяли только заходом в карточку: список и карточка делили экран.</dd></div><div><dt>Гипотеза</dt><dd>Если сведения для выбора видны прямо в выдаче, неподходящее будут отсеивать без карточки.</dd></div><div><dt>Решение</dt><dd>Развёл предпросмотр и карточку: предпросмотр в шторке по клику, карточка отдельно.</dd></div><div><dt>Метрика</dt><dd>Доля открытий через предпросмотр и уходы к другому объекту. По ним видно, что выбор переехал в выдачу.</dd></div></dl>
+        </div>
+        <div class="bp" role="tabpanel" id="p-copy" aria-labelledby="t-copy" aria-hidden="true" inert>
+          <div class="bt">Кнопка копирования</div>
+          <div class="bm"><div><b>26%</b><span>поисков заканчиваются копированием</span></div><div><b>568</b><span>человек в месяц копируют имя</span></div><div><b>1 мин 5 с</b><span>медиана от поиска до копирования</span></div></div>
+          <dl class="bwd"><div><dt>Находка</dt><dd>Имя таблицы выделяли мышью. Каталог не видел, чем закончился поиск.</dd></div><div><dt>Гипотеза</dt><dd>Копирование имени и есть момент, когда источник найден. Если дать для него кнопку, у поиска появится измеримый результат.</dd></div><div><dt>Решение</dt><dd>Кнопки копирования имени объекта и колонки, каждое копирование видно в аналитике.</dd></div><div><dt>Метрика</dt><dd>Конверсия поиска в копирование за час и медиана времени до копирования. Это точка отсчёта, от которой можно мерить следующие релизы поиска.</dd></div></dl>
+        </div>
+        <div class="bp" role="tabpanel" id="p-lin" aria-labelledby="t-lin" aria-hidden="true" inert>
+          <div class="bt">Фильтры Lineage</div>
+          <div class="bm"><div><b>83%</b><span>попаданий, вариант 1</span></div><div><b>79%</b><span>попаданий, вариант 2</span></div><div><b>0,2–1,0 млн ₽</b><span>в год потенциал</span></div></div>
+          <dl class="bwd"><div><dt>Находка</dt><dd>Просили фильтры, которые уже были. На графе 133 объекта вместо трёх нужных.</dd></div><div><dt>Гипотеза</dt><dd>Фильтры уже есть, их просто не замечают. Значит, чинить надо заметность.</dd></div><div><dt>Решение</dt><dd>До разработки проверил два варианта тестом кликов: 83% и 79%, явного победителя нет. Внедрили фильтры с подсветкой связей.</dd></div><div><dt>Метрика</dt><dd>Применения фильтра и число людей, которые им пользуются. Если применения растут, а людей не прибавляется, фильтр по-прежнему не находят.</dd></div></dl>
+        </div>
+        <div class="bp" role="tabpanel" id="p-cons" aria-labelledby="t-cons" aria-hidden="true" inert>
+          <div class="bt">Потребители у шапки</div>
+          <div class="bm"><div><b>0,1–0,4 млн ₽</b><span>в год потенциал</span></div><div><b>внедрено</b><span>после разбора инцидента</span></div><div><b>в плане</b><span>замер изменений с проверкой</span></div></div>
+          <dl class="bwd"><div><dt>Находка</dt><dd>Ссылку на потребителей искали внизу карточки. При изменении данных владелец не нашёл, кого предупредить.</dd></div><div><dt>Гипотеза</dt><dd>Если потребители видны у шапки, владелец предупредит всех до изменения данных.</dd></div><div><dt>Решение</dt><dd>Поднял потребителей к шапке. Сначала задачу отложили из-за бэкенда, внедрили после разбора инцидента.</dd></div><div><dt>Метрика</dt><dd>Доля изменений с проверкой потребителей. Клики по блоку тут ничего не скажут: важен предотвращённый риск.</dd></div></dl>
+        </div>
+        <div class="bp" role="tabpanel" id="p-chan" aria-labelledby="t-chan" aria-hidden="true" inert>
+          <div class="bt">Общий канал</div>
+          <div class="bm"><div><b>−30%</b><span>вопросов в личку, цель</span></div><div><b>50%</b><span>вопросов в канале, цель</span></div><div><b>1 день</b><span>до ответа, цель</span></div></div>
+          <dl class="bwd"><div><dt>Находка</dt><dd>Одни и те же вопросы уходили владельцам в личку, а их канал пустовал.</dd></div><div><dt>Гипотеза</dt><dd>Если общий канал стоит выше личных контактов, вопрос задают там, и ответ видят другие.</dd></div><div><dt>Решение</dt><dd>Поднял общий канал выше личных контактов в карточке объекта.</dd></div><div><dt>Метрика</dt><dd>Повторные обращения к владельцам: если ответы копятся в канале, одинаковых вопросов в личку становится меньше. Замера пока не было, цифры выше задают цели для пилота.</dd></div></dl>
+        </div>
+      </div>
+    </div>
     <div class="plate">
       <img src="../assets/data-platform/search.png" alt="Data Platform, поиск по каталогу данных" loading="lazy">
       <img src="../assets/data-platform/prof.png" alt="Data Platform, профилирование таблицы" loading="lazy">
-    </div>
-  </section>
-
-  <section class="sec rv">
-    <h2>Lineage и качество данных</h2>
-    <p>Происхождение данных и проверки качества встроены в карточку объекта, без отдельного инструмента.</p>
-    <div class="plate">
       <img src="../assets/data-platform/lineage.png" alt="Data Platform, lineage, происхождение данных" loading="lazy">
       <img src="../assets/data-platform/dqs.png" alt="Data Platform, проверки качества данных" loading="lazy">
     </div>
+  </section>
+
+    <section class="sec rv">
+    <h2>Архитектура интерфейса</h2>
+    <p>Интерфейс каталога собирает движок ViewRule: экран описывается правилами в JSON. Разобрал, как он устроен, и увидел, откуда растут нарушения эвристик: правила лежат плоским списком, и у каждого типа свои заголовки и права. Набросал, как это можно перестроить.</p>
   </section>
 
   <section class="sec rv">
@@ -223,9 +463,10 @@ main.col{padding-bottom:96px}
   </section>
 
   <section class="sec rv">
-    <h2>Результат</h2>
-    <div class="nums">
-      <div class="num"><div class="big">4.7</div><div class="d">CSAT после редизайна, около 170 респондентов. До этого метрик у продукта не было</div></div>
+    <h2>Опросы и интервью</h2>
+    <div class="nums n4">
+      <div class="num"><div class="big">4,7</div><div class="d">CSAT после редизайна, около 170 респондентов. До этого метрик у продукта не было</div></div>
+      <div class="num"><div class="big">79%</div><div class="d">Оценок 4–5 за лёгкость поиска нужных данных: 145 из 183 ответивших</div></div>
       <div class="num"><div class="big">5 → 0</div><div class="d">Недовольных пользователей: на повторных интервью со своей задачей справлялись все</div></div>
       <div class="num"><div class="big">5+</div><div class="d">Команд работают по Design Guide. DQS встроился в каталог без переделки интерфейса</div></div>
     </div>
@@ -254,6 +495,11 @@ main.col{padding-bottom:96px}
 <script>
 const rv=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rv.unobserve(e.target);} }),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
+// табло решений: клик и стрелки переключают панель, высота панели не меняется
+const bis=[...document.querySelectorAll('.bi')];
+const pick=(t,scroll)=>{ bis.forEach(x=>{ const on=x===t, p=document.getElementById(x.getAttribute('aria-controls')); x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; p.classList.toggle('on',on); p.toggleAttribute('inert',!on); p.setAttribute('aria-hidden',!on); });
+  if(scroll&&matchMedia('(max-width:860px)').matches){ const d=document.querySelector('.bdet'), r=d.getBoundingClientRect(); if(r.top>innerHeight*.6) d.scrollIntoView({behavior:'smooth',block:'nearest'}); } };
+bis.forEach((t,k)=>{ t.tabIndex=k?-1:0; t.addEventListener('click',()=>pick(t,true)); t.addEventListener('keydown',e=>{ const d=/Arrow(Down|Right)/.test(e.key)?1:/Arrow(Up|Left)/.test(e.key)?-1:0; if(d){ e.preventDefault(); const n=bis[(k+d+bis.length)%bis.length]; pick(n); n.focus(); } }); });
 // просмотрщик: две группы (экраны с обложкой, артефакты), листаются внутри группы
 const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbN=lb.querySelector('.lb-n');
 const groups=[[...document.querySelectorAll('.cover,.plate img')],[...document.querySelectorAll('.arts img')]];
