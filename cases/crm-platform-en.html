@@ -141,6 +141,16 @@ img{display:block;max-width:100%}
 .sr.sh .ah{text-align:center}
 .sr.base .ar,.sr.base .ar::after{background:var(--accent);border-color:var(--accent)}
 .sr.base .ar::after{background:none}
+/* outcome summary as glass over the cover and before/after steps (as in the Data Platform case) */
+.cov{position:relative;padding-bottom:68px}
+.cov .hero-n{position:absolute;left:24px;right:24px;bottom:68px;margin:0;transform:translateY(50%)}
+.cov .hero-n .num{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(15,16,21,.08)}
+.hero-n .big{font-size:28px}
+.ba{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bc{background:var(--soft);border-radius:20px;padding:24px}
+.k{font-size:13px;color:var(--ink-3)}
+.path{margin-top:8px;padding-left:20px;font-size:15px}
+.path li+li{margin-top:4px}
 
 /* next case */
 .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;margin-top:96px;background:var(--soft);border-radius:24px;overflow:hidden;transition:background .25s var(--ease)}
@@ -175,6 +185,20 @@ main.col{padding-bottom:96px}
   .plate img{border-radius:8px}
   .arts{grid-template-columns:1fr 1fr}
   .nums{grid-template-columns:1fr}
+  .vblk{padding:16px}
+  .vrow{grid-template-columns:1fr}
+  .vbar .gain{font-size:12px}
+  .sr{grid-template-columns:40px 1fr 132px;gap:8px}
+  .so{text-align:right}
+  .sr.sh span:last-child{text-align:right}
+  .ar em{font-size:12px;padding:2px 8px}
+  .si{padding:10px 12px;gap:10px}
+  .si b{font-size:22px}
+  .so b{font-size:18px}
+  .cov{padding-bottom:0}
+  .cov .hero-n{position:static;margin-top:12px;transform:none}
+  .cov .hero-n .num{background:var(--soft);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none}
+  .ba{grid-template-columns:1fr}
   .next{margin-top:64px;grid-template-columns:1fr}
   .next .pv{order:-1;min-height:220px}
   .next .txt{padding:24px}
@@ -203,33 +227,47 @@ main.col{padding-bottom:96px}
     </dl>
   </section>
 
-  <section class="sec rv">
+  <section class="sec rv cov">
     <img class="cover" src="../covers/crm-platform.png" alt="CRM Platform, client profile">
+    <div class="nums hero-n">
+      <div class="num"><div class="big">₽20–32M</div><div class="d">A year: potential at the agents’ market hourly rate</div></div>
+      <div class="num"><div class="big">2× faster</div><div class="d">The chat agent’s scenario: 42 → 21 seconds</div></div>
+      <div class="num"><div class="big">≈22 FTE</div><div class="d">Freed across 500 chat agents</div></div>
+    </div>
+  </section>
+
+  <section class="sec rv">
+    <h2>Approach</h2>
+    <p><b>The client profile in a Tier-1 CRM: legacy, with data scattered across screens.</b> I simplified the agent’s work within the existing API: rewriting the backend was not an option. I broke every scenario down by clicks: how many steps from a client’s message to a reply, and which of them were unnecessary.</p>
   </section>
 
   <section class="sec rv">
     <h2>A chat scenario twice as fast</h2>
-    <p>The legacy system piled up clicks and transitions: finding a client, jumping between accounts and cards. I cut 20–30% of the clicks from the agent’s key scenarios without touching the backend, and the scenario got roughly twice as fast: fewer screens and loads. There was no exact measurement, so I estimate the potential from assumptions: about 500 chat agents, 60 chats a shift, a scenario of 42 seconds before and 21 after.</p>
     <div class="vsch">
       <div class="vblk">
-        <div class="vh">Agent scenario in an average chat</div>
-        <div class="vrow"><span class="vl">Before</span><div class="vbar"><span class="old" style="width:100%">42 s</span></div><span class="vn">about 14 clicks,<br>jumping between screens</span></div>
-        <div class="vrow"><span class="vl">After</span><div class="vbar"><span class="new" style="width:50%">21 s</span><span class="gain" style="width:50%">−21 s per chat</span></div><span class="vn">about 10 clicks,<br>client in one window</span></div>
+        <div class="vh">Agent clicks in one scenario</div>
+        <div class="vrow"><span class="vl">Before</span><div class="vbar"><span class="old" style="width:100%">14 clicks</span></div><span class="vn">42 s, jumping<br>between sections</span></div>
+        <div class="vrow"><span class="vl">After</span><div class="vbar"><span class="new" style="width:71%">10 clicks</span><span class="gain" style="width:29%">−4 clicks</span></div><span class="vn">21 s, client<br>in one window</span></div>
       </div>
     </div>
 
-    <h3 class="hq">What it’s worth<span class="tip"><button class="tip-b" type="button" aria-label="How I calculated it" aria-describedby="tip-cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></button><span class="tip-t" role="tooltip" id="tip-cost">About 500 chat agents × chats a shift × 21&nbsp;s × 247 working days. Hourly rate ₽470–750: a ₽50–80K salary × 1.5 for taxes and contributions / 160 hours. This is potential, not a measurement: chats run in parallel, so the saving frees the agent’s active time rather than shortening the chat itself.</span></span></h3>
+    <h3>Finding</h3>
+    <p>The legacy system piled up clicks and transitions. To answer a client in chat, the agent searched for them, opened accounts, went to a separate cards section and came back to the chat. Every transition in the legacy system waited for a load.</p>
+    <div class="ba">
+      <div class="bc"><div class="k">Before: about 14 clicks, 42 seconds</div><ol class="path"><li>Find the client by number in search</li><li>Open the accounts section</li><li>Go to the cards section and wait for it to load</li><li>Return to the chat window with an answer</li></ol></div>
+      <div class="bc"><div class="k">After: about 10 clicks, 21 seconds</div><ol class="path"><li>Open the client next to the chat</li><li>See accounts and cards in one window and reply</li></ol></div>
+    </div>
+
+    <h3>Solution</h3>
+    <p>I brought the client’s products into one window next to the conversation and cut 20–30% of the clicks from key scenarios without touching the backend. Scenario time dropped further, roughly by half: along with the clicks went the transitions between sections and their loads. There was no exact measurement, so I estimate the effect from assumptions.</p>
+
+    <h3 class="hq">What it’s worth<span class="tip"><button class="tip-b" type="button" aria-label="How I calculated it" aria-describedby="tip-cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></button><span class="tip-t" role="tooltip" id="tip-cost">14 → 10 clicks, scenario 42 → 21&nbsp;s. About 500 chat agents × chats a shift × 21&nbsp;s × 247 working days. Hourly rate ₽470–750: a ₽50–80K salary × 1.5 for taxes and contributions / 160 hours. This is potential, not a measurement: chats run in parallel, so the saving frees the agent’s active time rather than shortening the chat itself.</span></span></h3>
     <div class="scen">
       <div class="sr sh"><span>Chats a shift</span><span class="ah">Hours a year</span><span>A year</span></div>
       <div class="sr"><div class="si"><b>40</b></div><span class="ar"><em>28,800</em></span><div class="so"><b>₽13.5–21.6M</b></div></div>
       <div class="sr base"><div class="si"><b>60</b></div><span class="ar"><em>43,200</em></span><div class="so"><b>₽20.3–32.4M</b></div></div>
       <div class="sr"><div class="si"><b>80</b></div><span class="ar"><em>57,600</em></span><div class="so"><b>₽27.1–43.2M</b></div></div>
     </div>
-  </section>
-
-  <section class="sec rv">
-    <h2>Approach</h2>
-    <p><b>The client profile in a Tier-1 CRM: legacy, with data scattered across screens.</b> I simplified the agent’s work within the existing API: rewriting the backend was not an option.</p>
   </section>
 
   <section class="sec rv">
@@ -260,10 +298,8 @@ main.col{padding-bottom:96px}
 
   <section class="sec rv">
     <h2>Outcome</h2>
-    <div class="nums n5">
+    <div class="nums">
       <div class="num"><div class="big">3 → 4.7</div><div class="d">Temkin Score: the old and new systems were rated by the same support agents</div></div>
-      <div class="num"><div class="big">2× faster</div><div class="d">The chat agent’s scenario, with 20–30% fewer clicks</div></div>
-      <div class="num"><div class="big">≈22 FTE</div><div class="d">Freed across 500 agents: ₽20.3–32.4M a year in potential</div></div>
       <div class="num"><div class="big">3 roles</div><div class="d">With different jobs; the lead specialist has dedicated queue and reassignment screens, not a cut-down copy of the agent’s</div></div>
       <div class="num"><div class="big">2 teams</div><div class="d">The only designer for both: 5 analysts, 6 developers; the system shipped through a pilot</div></div>
     </div>

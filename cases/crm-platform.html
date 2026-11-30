@@ -141,6 +141,16 @@ img{display:block;max-width:100%}
 .sr.sh .ah{text-align:center}
 .sr.base .ar,.sr.base .ar::after{background:var(--accent);border-color:var(--accent)}
 .sr.base .ar::after{background:none}
+/* сводка эффекта стеклом поверх обложки и было/стало по шагам (как в кейсе Data Platform) */
+.cov{position:relative;padding-bottom:68px}
+.cov .hero-n{position:absolute;left:24px;right:24px;bottom:68px;margin:0;transform:translateY(50%)}
+.cov .hero-n .num{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(15,16,21,.08)}
+.hero-n .big{font-size:28px}
+.ba{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bc{background:var(--soft);border-radius:20px;padding:24px}
+.k{font-size:13px;color:var(--ink-3)}
+.path{margin-top:8px;padding-left:20px;font-size:15px}
+.path li+li{margin-top:4px}
 
 /* следующий кейс */
 .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;margin-top:96px;background:var(--soft);border-radius:24px;overflow:hidden;transition:background .25s var(--ease)}
@@ -186,6 +196,10 @@ main.col{padding-bottom:96px}
   .si{padding:10px 12px;gap:10px}
   .si b{font-size:22px}
   .so b{font-size:18px}
+  .cov{padding-bottom:0}
+  .cov .hero-n{position:static;margin-top:12px;transform:none}
+  .cov .hero-n .num{background:var(--soft);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none}
+  .ba{grid-template-columns:1fr}
   .next{margin-top:64px;grid-template-columns:1fr}
   .next .pv{order:-1;min-height:220px}
   .next .txt{padding:24px}
@@ -213,33 +227,47 @@ main.col{padding-bottom:96px}
     </dl>
   </section>
 
-  <section class="sec rv">
+  <section class="sec rv cov">
     <img class="cover" src="../covers/crm-platform.png" alt="CRM Platform, карточка клиента">
+    <div class="nums hero-n">
+      <div class="num"><div class="big">20–32 млн ₽</div><div class="d">В год потенциал по рыночной цене часа оператора</div></div>
+      <div class="num"><div class="big">в 2 раза</div><div class="d">Быстрее сценарий оператора чата: 42 → 21 секунда</div></div>
+      <div class="num"><div class="big">≈22 ставки</div><div class="d">Высвобождается на 500 операторах чата</div></div>
+    </div>
+  </section>
+
+  <section class="sec rv">
+    <h2>Подход</h2>
+    <p><b>Карточка клиента в Tier-1 CRM: легаси, где данные размазаны по экранам.</b> Упрощал работу оператора в рамках существующего API: бэкенд переписывать было нельзя. Каждый сценарий разбирал по кликам: сколько шагов от сообщения клиента до ответа и какие из них лишние.</p>
   </section>
 
   <section class="sec rv">
     <h2>Сценарий чата вдвое быстрее</h2>
-    <p>Легаси копило клики и переходы: поиск клиента, прыжки между счетами и картами. Я срезал из ключевых сценариев оператора 20–30% кликов, не трогая бэкенд, и сценарий стал проходить примерно вдвое быстрее: меньше экранов и подгрузок. Точного замера не было, поэтому считаю потенциал по допущениям: около 500 операторов чата, 60 чатов за смену, сценарий 42 секунды до и 21 после.</p>
     <div class="vsch">
       <div class="vblk">
-        <div class="vh">Сценарий оператора в среднем чате</div>
-        <div class="vrow"><span class="vl">Было</span><div class="vbar"><span class="old" style="width:100%">42 с</span></div><span class="vn">около 14 кликов,<br>переходы между экранами</span></div>
-        <div class="vrow"><span class="vl">Стало</span><div class="vbar"><span class="new" style="width:50%">21 с</span><span class="gain" style="width:50%">−21 с на чат</span></div><span class="vn">около 10 кликов,<br>клиент в одном окне</span></div>
+        <div class="vh">Клики оператора в одном сценарии</div>
+        <div class="vrow"><span class="vl">Было</span><div class="vbar"><span class="old" style="width:100%">14 кликов</span></div><span class="vn">42 с, переходы<br>между разделами</span></div>
+        <div class="vrow"><span class="vl">Стало</span><div class="vbar"><span class="new" style="width:71%">10 кликов</span><span class="gain" style="width:29%">−4 клика</span></div><span class="vn">21 с, клиент<br>в одном окне</span></div>
       </div>
     </div>
 
-    <h3 class="hq">Сколько это стоит<span class="tip"><button class="tip-b" type="button" aria-label="Как считал" aria-describedby="tip-cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></button><span class="tip-t" role="tooltip" id="tip-cost">Около 500 операторов чата × чаты за смену × 21&nbsp;с × 247 рабочих дней. Цена часа 470–750&nbsp;₽: оклад 50–80 тыс.&nbsp;₽ × 1,5 на налоги и взносы / 160 часов. Это потенциал, а не замер: чаты идут параллельно, поэтому экономия высвобождает активное время оператора, а не сокращает сам чат.</span></span></h3>
+    <h3>Находка</h3>
+    <p>Легаси копило клики и переходы. Чтобы ответить клиенту в чате, оператор искал его, открывал счета, уходил в отдельный раздел карт и возвращался в чат. Каждый переход в легаси ждал подгрузку.</p>
+    <div class="ba">
+      <div class="bc"><div class="k">Было: около 14 кликов, 42 секунды</div><ol class="path"><li>Найти клиента по номеру в поиске</li><li>Открыть раздел счетов</li><li>Перейти в раздел карт и дождаться подгрузки</li><li>Вернуться в окно чата с ответом</li></ol></div>
+      <div class="bc"><div class="k">Стало: около 10 кликов, 21 секунда</div><ol class="path"><li>Открыть клиента рядом с чатом</li><li>Увидеть счета и карты в одном окне и ответить</li></ol></div>
+    </div>
+
+    <h3>Решение</h3>
+    <p>Собрал продукты клиента в одно окно рядом с перепиской и срезал из ключевых сценариев 20–30% кликов, не трогая бэкенд. Время сценария сократилось сильнее, примерно вдвое: вместе с кликами ушли переходы между разделами и их подгрузки. Точного замера не было, поэтому эффект считаю по допущениям.</p>
+
+    <h3 class="hq">Сколько это стоит<span class="tip"><button class="tip-b" type="button" aria-label="Как считал" aria-describedby="tip-cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></button><span class="tip-t" role="tooltip" id="tip-cost">14 → 10 кликов, сценарий 42 → 21&nbsp;с. Около 500 операторов чата × чаты за смену × 21&nbsp;с × 247 рабочих дней. Цена часа 470–750&nbsp;₽: оклад 50–80 тыс.&nbsp;₽ × 1,5 на налоги и взносы / 160 часов. Это потенциал, а не замер: чаты идут параллельно, поэтому экономия высвобождает активное время оператора, а не сокращает сам чат.</span></span></h3>
     <div class="scen">
       <div class="sr sh"><span>Чатов за смену</span><span class="ah">Часов в год</span><span>В год</span></div>
       <div class="sr"><div class="si"><b>40</b></div><span class="ar"><em>28&nbsp;800</em></span><div class="so"><b>13,5–21,6 млн ₽</b></div></div>
       <div class="sr base"><div class="si"><b>60</b></div><span class="ar"><em>43&nbsp;200</em></span><div class="so"><b>20,3–32,4 млн ₽</b></div></div>
       <div class="sr"><div class="si"><b>80</b></div><span class="ar"><em>57&nbsp;600</em></span><div class="so"><b>27,1–43,2 млн ₽</b></div></div>
     </div>
-  </section>
-
-  <section class="sec rv">
-    <h2>Подход</h2>
-    <p><b>Карточка клиента в Tier-1 CRM: легаси, где данные размазаны по экранам.</b> Упрощал работу оператора в рамках существующего API: бэкенд переписывать было нельзя.</p>
   </section>
 
   <section class="sec rv">
@@ -270,10 +298,8 @@ main.col{padding-bottom:96px}
 
   <section class="sec rv">
     <h2>Результат</h2>
-    <div class="nums n5">
+    <div class="nums">
       <div class="num"><div class="big">3 → 4.7</div><div class="d">Temkin Score: старую и новую систему оценивали одни и те же операторы</div></div>
-      <div class="num"><div class="big">в 2 раза</div><div class="d">Быстрее сценарий оператора чата: кликов меньше на 20–30%</div></div>
-      <div class="num"><div class="big">≈22 ставки</div><div class="d">Высвобождает на 500 операторах: 20,3–32,4 млн ₽ в год потенциала</div></div>
       <div class="num"><div class="big">3 роли</div><div class="d">С разной работой; у главного специалиста свои экраны очередей и переназначения, а не урезанная копия операторского</div></div>
       <div class="num"><div class="big">2 команды</div><div class="d">Единственный дизайнер на обе: 5 аналитиков, 6 разработчиков, систему выпустили через пилот</div></div>
     </div>
