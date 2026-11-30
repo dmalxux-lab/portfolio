@@ -103,6 +103,44 @@ img{display:block;max-width:100%}
 .num{background:var(--soft);border-radius:20px;padding:24px}
 .num .big{font-size:32px;font-weight:700;letter-spacing:-.035em;line-height:1;white-space:nowrap}
 .num .d{margin-top:12px;font-size:14px;color:var(--ink-2);line-height:1.45}
+.nums.n5{grid-template-columns:repeat(6,1fr)}
+.nums.n5>:nth-child(-n+3){grid-column:span 2}
+.nums.n5>:nth-child(n+4){grid-column:span 3}
+
+/* цена клика: полоса было/стало и сценарии частоты (как в кейсе Data Platform) */
+.sec h3{margin-top:40px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.vsch{margin-top:24px;display:grid;gap:12px}
+.vblk{background:var(--soft);border-radius:20px;padding:24px}
+.vh{font-size:15px;font-weight:600}
+.vrow{margin-top:16px;display:grid;grid-template-columns:56px 1fr 176px;gap:6px 16px;align-items:center}
+.vl{font-size:13px;color:var(--ink-3)}
+.vbar{display:flex;height:40px;border-radius:10px;overflow:hidden}
+.vbar span{display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.vbar .old{background:var(--tint-2);color:var(--ink)}
+.vbar .new{background:var(--accent);color:#fff}
+.vbar .gain{border:1.5px dashed var(--accent);border-left:0;border-radius:0 10px 10px 0;color:var(--accent)}
+.vn{font-size:12px;line-height:1.35;color:var(--ink-3)}
+.hq{position:relative;display:flex;align-items:center;gap:4px}
+.tip{display:inline-flex}
+.tip-b{width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink-3);cursor:help;transition:background .2s,color .2s}
+.tip-b svg{width:18px;height:18px}
+@media(hover:hover){.tip-b:hover{background:var(--soft);color:var(--ink)}}
+.tip-t{position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;width:min(340px,100%);padding:12px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;pointer-events:none}
+.tip:hover .tip-t,.tip:focus-within .tip-t{opacity:1;visibility:visible}
+.scen{margin-top:16px;display:grid;gap:8px}
+.sr{display:grid;grid-template-columns:120px 1fr 216px;align-items:center;gap:16px}
+.si{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:12px 16px}
+.si b{min-width:20px;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.ar{position:relative;display:block;height:1.5px;background:var(--ink-3)}
+.ar em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px 10px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-style:normal;font-size:13px;white-space:nowrap;color:var(--ink-2)}
+.sr.base .ar em{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent);font-weight:600}
+.ar::after{content:"";position:absolute;right:0;top:50%;width:8px;height:8px;border-top:1.5px solid var(--ink-3);border-right:1.5px solid var(--ink-3);transform:translateY(-50%) rotate(45deg)}
+.so b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sr.base .si{background:var(--tint)}
+.sr.sh{font-size:13px;color:var(--ink-3)}
+.sr.sh .ah{text-align:center}
+.sr.base .ar,.sr.base .ar::after{background:var(--accent);border-color:var(--accent)}
+.sr.base .ar::after{background:none}
 
 /* следующий кейс */
 .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;margin-top:96px;background:var(--soft);border-radius:24px;overflow:hidden;transition:background .25s var(--ease)}
@@ -136,7 +174,18 @@ main.col{padding-bottom:96px}
   .plate{padding:12px;gap:12px;border-radius:20px}
   .plate img{border-radius:8px}
   .arts{grid-template-columns:1fr 1fr}
-  .nums{grid-template-columns:1fr}
+  .nums,.nums.n5{grid-template-columns:1fr}
+  .nums.n5>*{grid-column:auto !important}
+  .vblk{padding:16px}
+  .vrow{grid-template-columns:1fr}
+  .vbar .gain{font-size:12px}
+  .sr{grid-template-columns:40px 1fr 132px;gap:8px}
+  .so{text-align:right}
+  .sr.sh span:last-child{text-align:right}
+  .ar em{font-size:12px;padding:2px 8px}
+  .si{padding:10px 12px;gap:10px}
+  .si b{font-size:22px}
+  .so b{font-size:18px}
   .next{margin-top:64px;grid-template-columns:1fr}
   .next .pv{order:-1;min-height:220px}
   .next .txt{padding:24px}
@@ -190,6 +239,26 @@ main.col{padding-bottom:96px}
   </section>
 
   <section class="sec rv">
+    <h2>Сколько стоит лишний клик</h2>
+    <p>Легаси копило клики: поиск клиента, переходы между счетами и картами. Я срезал из ключевых сценариев оператора 20–30% кликов, не трогая бэкенд. Точного замера не было, поэтому считаю потенциал по допущениям: около 500 операторов чата, 60 чатов за смену, 3 секунды на клик.</p>
+    <div class="vsch">
+      <div class="vblk">
+        <div class="vh">Клики оператора в среднем чате</div>
+        <div class="vrow"><span class="vl">Было</span><div class="vbar"><span class="old" style="width:100%">42 с</span></div><span class="vn">около 14 кликов</span></div>
+        <div class="vrow"><span class="vl">Стало</span><div class="vbar"><span class="new" style="width:71%">30 с</span><span class="gain" style="width:29%">−12 с на чат</span></div><span class="vn">около 10 кликов</span></div>
+      </div>
+    </div>
+
+    <h3 class="hq">Сколько это стоит<span class="tip"><button class="tip-b" type="button" aria-label="Как считал" aria-describedby="tip-cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></button><span class="tip-t" role="tooltip" id="tip-cost">Около 500 операторов чата × чаты за смену × 12&nbsp;с × 247 рабочих дней. Цена часа 470–750&nbsp;₽: оклад 50–80 тыс.&nbsp;₽ × 1,5 на налоги и взносы / 160 часов. Это потенциал, а не замер: чаты идут параллельно, поэтому экономия высвобождает активное время оператора, а не сокращает сам чат.</span></span></h3>
+    <div class="scen">
+      <div class="sr sh"><span>Чатов за смену</span><span class="ah">Часов в год</span><span>В год</span></div>
+      <div class="sr"><div class="si"><b>40</b></div><span class="ar"><em>16&nbsp;500</em></span><div class="so"><b>7,7–12,4 млн ₽</b></div></div>
+      <div class="sr base"><div class="si"><b>60</b></div><span class="ar"><em>24&nbsp;700</em></span><div class="so"><b>11,6–18,5 млн ₽</b></div></div>
+      <div class="sr"><div class="si"><b>80</b></div><span class="ar"><em>32&nbsp;900</em></span><div class="so"><b>15,5–24,7 млн ₽</b></div></div>
+    </div>
+  </section>
+
+  <section class="sec rv">
     <h2>Артефакты</h2>
     <div class="arts">
       <button type="button"><img src="assets/crm-platform/артефакты/01-artefakt.webp" alt="CRM Platform, артефакт 1" loading="lazy"></button>
@@ -201,8 +270,10 @@ main.col{padding-bottom:96px}
 
   <section class="sec rv">
     <h2>Результат</h2>
-    <div class="nums">
+    <div class="nums n5">
       <div class="num"><div class="big">3 → 4.7</div><div class="d">Temkin Score: старую и новую систему оценивали одни и те же операторы</div></div>
+      <div class="num"><div class="big">−20–30%</div><div class="d">Кликов в ключевых сценариях оператора чата</div></div>
+      <div class="num"><div class="big">≈12 ставок</div><div class="d">Высвобождает на 500 операторах: 11,6–18,5 млн ₽ в год потенциала</div></div>
       <div class="num"><div class="big">3 роли</div><div class="d">С разной работой; у главного специалиста свои экраны очередей и переназначения, а не урезанная копия операторского</div></div>
       <div class="num"><div class="big">2 команды</div><div class="d">Единственный дизайнер на обе: 5 аналитиков, 6 разработчиков, систему выпустили через пилот</div></div>
     </div>
