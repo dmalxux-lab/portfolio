@@ -282,6 +282,18 @@ img{display:block;max-width:100%}
 .me-role{font-size:15px;margin-top:4px}
 .me-links{justify-content:flex-start}
 @media (max-width:860px){.me{padding:16px 16px 0}.me-photo{aspect-ratio:1/1;max-height:420px}.me-photo>img{object-position:50% 20%}}
+
+/* вырез снизу слева у фото: фон страницы заходит в портрет «ступенькой», в нём стоят иконки инструментов.
+   Скругления: выпуклые углы фото над вырезом и справа от него рисуют ::before и ::after, угол самой ступеньки скруглён */
+.me-photo{--notch-r:20px}
+.me-tools{left:0;bottom:0;height:42px;padding:8px 16px 0 2px;gap:12px;align-items:center;border:0;border-radius:0 var(--notch-r) 0 0;
+  background:var(--paper);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.me-tools::before,.me-tools::after{content:"";position:absolute;width:var(--notch-r);height:var(--notch-r);pointer-events:none;
+  background:radial-gradient(circle at 100% 0,transparent calc(var(--notch-r) - .5px),var(--paper) var(--notch-r))}
+.me-tools::before{left:0;top:calc(var(--notch-r) * -1)}
+.me-tools::after{left:100%;bottom:0}
+.me-tools .chip{width:24px;height:24px}
+.me-tools .chip>*{width:24px!important;height:24px!important}
 </style>
 </head>
 <body>
