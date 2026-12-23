@@ -295,6 +295,30 @@ img{display:block;max-width:100%}
 .me-tools::after{left:100%;bottom:0}
 .me-tools .chip{width:18px;height:18px}
 .me-tools .chip>*{width:18px!important;height:18px!important}
+
+/* опыт строками по мотивам odokienko.ru: компания, роль и годы, по клику раскрывается описание */
+.xp-list{display:flex;flex-direction:column;gap:4px}
+.xp{background:#fff;border-radius:4px;transition:background .2s}
+.xp:first-child{border-top-left-radius:16px;border-top-right-radius:16px}
+.xp:last-child{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+.xp-row{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer}
+.xp-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:inherit}
+.xp-row .co{width:32px;height:32px;border-radius:8px;flex:none}
+.xp-row b{font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.xp-role{font-size:14px;color:var(--ink-3);padding-left:12px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xp-when{margin-left:auto;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.xp-chev{width:18px;height:18px;flex:none;color:var(--ink-3);transition:transform .25s var(--ease)}
+.xp-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.xp-body>div{overflow:hidden}
+.xp-body p{padding:0 20px 20px 64px;font-size:15px;line-height:1.5;color:var(--ink-2);max-width:66ch}
+.xp.open .xp-body{grid-template-rows:1fr}
+.xp.open .xp-chev{transform:rotate(180deg)}
+@media(hover:hover){.xp:hover{background:#fafbfc}}
+@media (max-width:860px){
+  .xp-row{flex-wrap:wrap;gap:4px 12px;padding:14px 16px}
+  .xp-role{order:5;flex-basis:100%;padding-left:44px;border-left:0}
+  .xp-body p{padding:0 16px 16px 60px}
+}
 </style>
 </head>
 <body>
@@ -497,11 +521,23 @@ img{display:block;max-width:100%}
     <header class="p-head">
       <div><h2 class="p-title">Experience</h2></div>
     </header>
-    <div class="exp">
-      <div class="job"><img class="co" src="assets/logos/bank.png" alt=""><div><div class="role">Product and Service Design Expert</div><div class="org">Raiffeisenbank</div><p>Joined as an outstaff contractor and grew through middle and senior grades. The only designer on four operational products, each taken from research to release.</p></div><div class="when">Aug 2022 – present</div></div>
-      <div class="job"><img class="co" src="assets/logos/chulakov.png" alt=""><div><div class="role">UI Designer</div><div class="org">Oleg Chulakov Studio</div><p>Expert reviews of banking apps on three axes: UX, UI and Human.</p></div><div class="when">Mar – Apr 2022</div></div>
-      <div class="job"><img class="co" src="assets/logos/freelance.png" alt=""><div><div class="role">UI Designer</div><div class="org">Freelance</div><p>The full cycle on my own: analysis, structure, interface, front-end.</p></div><div class="when">Jan 2021 – Mar 2022</div></div>
-      <div class="job"><img class="co" src="assets/logos/upakuem.png" alt=""><div><div class="role">Before design</div><div class="org">Management, marketing</div><p>Where I picked up the habit of counting money and speaking the language of business.</p></div><div class="when">2019 – 2021</div></div>
+    <div class="xp-list">
+      <div class="xp">
+        <button class="xp-row" type="button" aria-expanded="false" aria-controls="xp0"><img class="co" src="assets/logos/bank.png" alt=""><b>Raiffeisenbank</b><span class="xp-role">Product and Service Design Expert</span><span class="xp-when">2022 — now</span><svg class="xp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="xp-body" id="xp0"><div><p>Joined as an outstaff contractor and grew through middle and senior grades to expert. The only designer on four B2E banking products, each taken from research to release. Built product analytics for the data catalog, maintain guides for 5+ teams and ship front-end tasks to production myself.</p></div></div>
+      </div>
+      <div class="xp">
+        <button class="xp-row" type="button" aria-expanded="false" aria-controls="xp1"><img class="co" src="assets/logos/chulakov.png" alt=""><b>Oleg Chulakov Studio</b><span class="xp-role">UI Designer</span><span class="xp-when">2022</span><svg class="xp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="xp-body" id="xp1"><div><p>Expert reviews of banking apps on three axes: UX, UI and Human.</p></div></div>
+      </div>
+      <div class="xp">
+        <button class="xp-row" type="button" aria-expanded="false" aria-controls="xp2"><img class="co" src="assets/logos/freelance.png" alt=""><b>Freelance</b><span class="xp-role">UI Designer</span><span class="xp-when">2021 — 2022</span><svg class="xp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="xp-body" id="xp2"><div><p>The full cycle on my own: analysis, structure, interface, front-end.</p></div></div>
+      </div>
+      <div class="xp">
+        <button class="xp-row" type="button" aria-expanded="false" aria-controls="xp3"><img class="co" src="assets/logos/upakuem.png" alt=""><b>Before design</b><span class="xp-role">Management, marketing</span><span class="xp-when">2019 — 2021</span><svg class="xp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="xp-body" id="xp3"><div><p>Where I picked up the habit of counting money and speaking the language of business.</p></div></div>
+      </div>
     </div>
     <div class="contact">
       <h2>Tell me about your product.</h2>
@@ -546,6 +582,12 @@ let done=false;const fin=()=>{if(!done){done=true;end()}}
 vid.addEventListener('ended',()=>vid.pause())
 vid.addEventListener('error',fin)
 const p=vid.play();if(p)p.catch(fin)})()
+</script>
+<script>
+// опыт: строка раскрывается по клику
+document.querySelectorAll('.xp-row').forEach(b=>b.addEventListener('click',()=>{
+  const it=b.closest('.xp'),on=!it.classList.contains('open'); it.classList.toggle('open',on); b.setAttribute('aria-expanded',on);
+}));
 </script>
 </body>
 </html>
