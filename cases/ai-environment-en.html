@@ -205,6 +205,15 @@ main.col{padding-bottom:96px}
 @media (max-width:860px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.jobs{grid-template-columns:1fr}}
 
+/* полировка: обводка скринов, ровные переносы, ровные цифры */
+.plate img{outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.plate img.shot-dark{outline-color:rgba(255,255,255,.1)}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.num .big,.ai-big,.bh{font-variant-numeric:tabular-nums}
+.tip.open .tip-t{opacity:1;visibility:visible}
+.skl{margin-top:16px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.skl li{padding:8px 14px;border-radius:999px;background:var(--soft);font-size:14px;line-height:1.3;color:var(--ink-2)}
 </style>
 </head>
 <body class="t-ai">
@@ -222,7 +231,7 @@ main.col{padding-bottom:96px}
     <dl class="facts">
       <div><dt>Role</dt><dd>Creator of the environment</dd></div>
       <div><dt>Format</dt><dd>Personal working environment in git</dd></div>
-      <div><dt>Tools</dt><dd>Claude Code, Figma MCP, Storybook</dd></div>
+      <div><dt>Tools</dt><dd>Claude Code, Figma MCP, Storybook, prototypes in code (HTML, React)</dd></div>
       <div><dt>Talk</dt><dd>Private Ozon meetup</dd></div>
     </dl>
   </section>
@@ -238,9 +247,9 @@ main.col{padding-bottom:96px}
   <section class="sec rv">
     <div class="plate">
       <div class="ai">
-        <div class="ai-c w4"><div class="ai-k">Commits to the environment</div><div class="ai-big">328</div><div class="heat" aria-hidden="true"><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l4"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l4"></i><i class="l2"></i></div><div class="ai-d">100 days with commits, 88 in the last month</div></div>
-        <div class="ai-c"><div class="ai-big">13</div><div class="ai-d">Agents across four areas</div></div>
-        <div class="ai-c"><div class="ai-big">8</div><div class="ai-d">Rulebooks for self-checks</div></div>
+        <div class="ai-c w4"><div class="ai-k">Commits to the environment</div><div class="ai-big">404</div><div class="heat" aria-hidden="true"><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l4"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i></div><div class="ai-d">123 days with commits, June to December</div></div>
+        <div class="ai-c"><div class="ai-big">17</div><div class="ai-d">Agents across five areas</div></div>
+        <div class="ai-c"><div class="ai-big">15</div><div class="ai-d">Rulebooks for work and self-checks</div></div>
         <div class="ai-c"><div class="ai-big">1042</div><div class="ai-d">Techniques in the reference library</div></div>
         <div class="ai-c"><div class="ai-big">5</div><div class="ai-d">Stages in the design pipeline</div></div>
       </div>
@@ -301,7 +310,7 @@ main.col{padding-bottom:96px}
 
   <section class="sec rv">
     <h2>Rulebooks and skills</h2>
-    <p><b>A rulebook is a file of rules; a skill loads it by name.</b> My eight own skills are called directly, while external packs sit behind four group routers so they don’t clutter the choice. A new skill is added only through an onboarding protocol, never dropped into the folder as is.</p>
+    <p><b>A rulebook is a file of rules; a skill loads it by name.</b> My nine own skills are called directly, while external packs sit behind four group routers so they don’t clutter the choice. A new skill is added only through an onboarding protocol, never dropped into the folder as is.</p>
     <div class="plate">
       <img class="shot-dark" src="assets/ai-environment/slayd-oshibka-raz.jpg" alt="Talk slide “A mistake gets fixed once”: the mistake becomes a rulebook rule, and the rule becomes a checking tool" loading="lazy">
     </div>
@@ -320,7 +329,7 @@ main.col{padding-bottom:96px}
 
   <section class="sec rv">
     <h2>Reference library</h2>
-    <p><b>1042 techniques from 930 live screens</b>, each with a recorded boundary: when the technique doesn’t work. On top of the library sits a repertoire of 64 approaches to 11 interface elements: list row, object header, filter panel, empty state and others. The library answers how a detail is done in real products; the repertoire answers which ways there are to build an element at all.</p>
+    <p><b>1042 techniques from 930 live screens</b>, each with a recorded boundary: when the technique doesn’t work. On top of the library sits a repertoire of 70 approaches to 12 interface elements: list row, object header, filter panel, empty state and others. The library answers how a detail is done in real products; the repertoire answers which ways there are to build an element at all.</p>
   </section>
 
   <section class="sec rv">
@@ -348,18 +357,38 @@ main.col{padding-bottom:96px}
   </section>
 
   <section class="sec rv">
+    <h2>Environment dashboard</h2>
+    <p>One page in the environment folder that rebuilds itself at the start of every session. It shows what’s in progress and what’s stuck, how the pipelines run, how the environment is built and where it grows. The agent moves statuses and next steps; I only say what I’ve done or what I’m waiting for.</p>
+    <div class="plate">
+      <img class="shot-dark" src="assets/ai-environment/pult-glavnaya.jpg" alt="Dashboard home: daily work rhythm, tasks by project, environment health, channels and key numbers" loading="lazy">
+    </div>
+    <div class="cap">Home: work rhythm, tasks by project, health and key numbers</div>
+    <div class="plate">
+      <img class="shot-dark" src="assets/ai-environment/pult-pipeline.jpg" alt="Pipelines tab: the “Product prototype” stream from preparation to delivery, with agents, skills and rulebooks" loading="lazy">
+    </div>
+    <div class="cap">Pipelines: every stream broken into steps, with who does what and where the gates are</div>
+    <div class="plate">
+      <img class="shot-dark" src="assets/ai-environment/pult-ustroystvo.jpg" alt="Structure tab: a task’s path from a chat request through rulebook, build, self-check and leak guard to the second computer" loading="lazy">
+    </div>
+    <div class="cap">Structure: a task’s path from request to the second computer</div>
+    <div class="plate">
+      <img class="shot-dark" src="assets/ai-environment/pult-razvitie.jpg" alt="Growth tab: new files per week, where the environment grew and what appeared" loading="lazy">
+    </div>
+    <div class="cap">Growth: how the environment grows and what’s new</div>
+  </section>
+
+  <section class="sec rv">
     <h2>Result</h2>
     <div class="nums">
-      <div class="num"><div class="big">328</div><div class="d">Commits to the environment</div></div>
-      <div class="num"><div class="big">13</div><div class="d">Agents, each with a rulebook and self-check</div></div>
-      <div class="num"><div class="big">64</div><div class="d">Approaches to 11 interface elements in the repertoire</div></div>
+      <div class="num"><div class="big">404</div><div class="d">Commits to the environment</div></div>
+      <div class="num"><div class="big">17</div><div class="d">Agents, each with a rulebook and self-check</div></div>
+      <div class="num"><div class="big">70</div><div class="d">Approaches to 12 interface elements in the repertoire</div></div>
     </div>
-    <div class="plate">
-      <img class="shot-dark" src="assets/ai-environment/slayd-pult.jpg" alt="Talk slide “Environment dashboard”: what’s in progress, plus the stage and next step for each task" loading="lazy">
-    </div>
-    <div class="plate">
-      <img class="shot-dark" src="assets/ai-environment/slayd-zdorovie.jpg" alt="Talk slide “The environment looks after itself”: environment growth and health checks" loading="lazy">
-    </div>
+  </section>
+
+  <section class="sec rv">
+    <h2>Skills and tools</h2>
+    <ul class="skl"><li>Claude Code</li><li>Figma MCP</li><li>Storybook</li><li>React</li><li>Prototypes in code</li><li>AI agents</li><li>Design system</li></ul>
   </section>
 
   <a class="next rv" href="data-platform-en.html">

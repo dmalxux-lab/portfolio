@@ -204,6 +204,15 @@ main.col{padding-bottom:96px}
 .job p{margin:6px 0 0;font-size:14px;color:var(--ink-2);line-height:1.45}
 @media (max-width:860px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.jobs{grid-template-columns:1fr}}
+/* полировка: обводка скринов, ровные переносы, ровные цифры */
+.plate img{outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.plate img.shot-dark{outline-color:rgba(255,255,255,.1)}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.num .big,.ai-big,.bh{font-variant-numeric:tabular-nums}
+.tip.open .tip-t{opacity:1;visibility:visible}
+.skl{margin-top:16px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.skl li{padding:8px 14px;border-radius:999px;background:var(--soft);font-size:14px;line-height:1.3;color:var(--ink-2)}
 </style>
 </head>
 <body class="t-ai">
@@ -221,7 +230,7 @@ main.col{padding-bottom:96px}
     <dl class="facts">
       <div><dt>Роль</dt><dd>Автор среды</dd></div>
       <div><dt>Формат</dt><dd>Личная рабочая среда в git</dd></div>
-      <div><dt>Инструменты</dt><dd>Claude Code, Figma MCP, Storybook</dd></div>
+      <div><dt>Инструменты</dt><dd>Claude Code, Figma MCP, Storybook, прототипы в коде (HTML, React)</dd></div>
       <div><dt>Доклад</dt><dd>Закрытый митап Ozon</dd></div>
     </dl>
   </section>
@@ -237,9 +246,9 @@ main.col{padding-bottom:96px}
   <section class="sec rv">
     <div class="plate">
       <div class="ai">
-        <div class="ai-c w4"><div class="ai-k">Коммиты в среду</div><div class="ai-big">328</div><div class="heat" aria-hidden="true"><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l4"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l4"></i><i class="l2"></i></div><div class="ai-d">100 дней с коммитами, 88 за последний месяц</div></div>
-        <div class="ai-c"><div class="ai-big">13</div><div class="ai-d">Агентов в четырёх контурах</div></div>
-        <div class="ai-c"><div class="ai-big">8</div><div class="ai-d">Сводов правил для самопроверки</div></div>
+        <div class="ai-c w4"><div class="ai-k">Коммиты в среду</div><div class="ai-big">404</div><div class="heat" aria-hidden="true"><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l4"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i></div><div class="ai-d">123 дня с коммитами, с июня по декабрь</div></div>
+        <div class="ai-c"><div class="ai-big">17</div><div class="ai-d">Агентов в пяти контурах</div></div>
+        <div class="ai-c"><div class="ai-big">15</div><div class="ai-d">Сводов правил для работы и самопроверки</div></div>
         <div class="ai-c"><div class="ai-big">1042</div><div class="ai-d">Приёма в базе референсов</div></div>
         <div class="ai-c"><div class="ai-big">5</div><div class="ai-d">Этапов пайплайна проектирования</div></div>
       </div>
@@ -300,7 +309,7 @@ main.col{padding-bottom:96px}
 
   <section class="sec rv">
     <h2>Своды и скиллы</h2>
-    <p><b>Свод это файл правил, скилл подключает его по имени.</b> Восемь своих скиллов зовутся напрямую, внешние паки спрятаны за четырьмя роутерами групп, чтобы не засорять выбор. Новый скилл ставится только по протоколу онбординга, а не закидывается в папку как есть.</p>
+    <p><b>Свод это файл правил, скилл подключает его по имени.</b> Девять своих скиллов зовутся напрямую, внешние паки спрятаны за четырьмя роутерами групп, чтобы не засорять выбор. Новый скилл ставится только по протоколу онбординга, а не закидывается в папку как есть.</p>
     <div class="plate">
       <img class="shot-dark" src="assets/ai-environment/slayd-oshibka-raz.jpg" alt="Слайд доклада «Ошибку чинят один раз»: ошибка становится правилом свода, правило становится инструментом проверки" loading="lazy">
     </div>
@@ -319,7 +328,7 @@ main.col{padding-bottom:96px}
 
   <section class="sec rv">
     <h2>База референсов</h2>
-    <p><b>1042 приёма с 930 живых экранов</b>, у каждого записана граница: когда приём не работает. Поверх базы собран репертуар из 64 подходов к 11 узлам интерфейса: строка реестра, шапка объекта, панель отбора, пустое состояние и другие. База отвечает, как в жизни делают деталь, а репертуар отвечает, какими способами вообще собирают узел.</p>
+    <p><b>1042 приёма с 930 живых экранов</b>, у каждого записана граница: когда приём не работает. Поверх базы собран репертуар из 70 подходов к 12 узлам интерфейса: строка реестра, шапка объекта, панель отбора, пустое состояние и другие. База отвечает, как в жизни делают деталь, а репертуар отвечает, какими способами вообще собирают узел.</p>
   </section>
 
   <section class="sec rv">
@@ -347,18 +356,38 @@ main.col{padding-bottom:96px}
   </section>
 
   <section class="sec rv">
+    <h2>Пульт среды</h2>
+    <p>Одна страница в папке среды, пересобирается сама при старте каждой сессии. На ней видно, что в работе и что подвисло, как идут пайплайны, как устроена среда и где она растёт. Статусы и следующие шаги двигает агент, я только говорю, что сделал или чего жду.</p>
+    <div class="plate">
+      <img class="shot-dark" src="assets/ai-environment/pult-glavnaya.jpg" alt="Главная пульта: ритм работы по дням, задачи по проектам, здоровье среды, каналы и среда в цифрах" loading="lazy">
+    </div>
+    <div class="cap">Главная: ритм работы, задачи по проектам, здоровье и среда в цифрах</div>
+    <div class="plate">
+      <img class="shot-dark" src="assets/ai-environment/pult-pipeline.jpg" alt="Вкладка «Пайплайны»: схема стрима «Прототип продукта» от подготовки до сдачи, с агентами, скиллами и сводами" loading="lazy">
+    </div>
+    <div class="cap">Пайплайны: каждый стрим разложен по шагам, видно, кто делает и где ворота</div>
+    <div class="plate">
+      <img class="shot-dark" src="assets/ai-environment/pult-ustroystvo.jpg" alt="Вкладка «Устройство»: путь задачи от просьбы в чате через свод, сборку, самопроверку и сторож утечек до второго компьютера" loading="lazy">
+    </div>
+    <div class="cap">Устройство: путь задачи от просьбы до второго компьютера</div>
+    <div class="plate">
+      <img class="shot-dark" src="assets/ai-environment/pult-razvitie.jpg" alt="Вкладка «Развитие»: новые файлы по неделям, где прибавилось и что появилось в среде" loading="lazy">
+    </div>
+    <div class="cap">Развитие: как растёт среда и что в ней появилось</div>
+  </section>
+
+  <section class="sec rv">
     <h2>Результат</h2>
     <div class="nums">
-      <div class="num"><div class="big">328</div><div class="d">Коммитов в среду</div></div>
-      <div class="num"><div class="big">13</div><div class="d">Агентов, у каждого свод и самопроверка</div></div>
-      <div class="num"><div class="big">64</div><div class="d">Подхода к 11 узлам интерфейса в репертуаре</div></div>
+      <div class="num"><div class="big">404</div><div class="d">Коммитов в среду</div></div>
+      <div class="num"><div class="big">17</div><div class="d">Агентов, у каждого свод и самопроверка</div></div>
+      <div class="num"><div class="big">70</div><div class="d">Подходов к 12 узлам интерфейса в репертуаре</div></div>
     </div>
-    <div class="plate">
-      <img class="shot-dark" src="assets/ai-environment/slayd-pult.jpg" alt="Слайд доклада «Пульт среды»: что в работе, этап и следующий шаг по каждой задаче" loading="lazy">
-    </div>
-    <div class="plate">
-      <img class="shot-dark" src="assets/ai-environment/slayd-zdorovie.jpg" alt="Слайд доклада «Среда следит за собой»: рост среды и проверки здоровья" loading="lazy">
-    </div>
+  </section>
+
+  <section class="sec rv">
+    <h2>Навыки и инструменты</h2>
+    <ul class="skl"><li>Claude Code</li><li>Figma MCP</li><li>Storybook</li><li>React</li><li>Прототипы в коде</li><li>ИИ-агенты</li><li>Дизайн-система</li></ul>
   </section>
 
   <a class="next rv" href="data-platform.html">
