@@ -45,6 +45,7 @@ img{display:block;max-width:100%}
 .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink-2);transition:background .2s,color .2s}
 @media(hover:hover){.ic:hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
 .ic svg{width:16px;height:16px}
+.ic-cv{width:auto;padding:0 14px 0 12px;border-radius:999px;grid-auto-flow:column;gap:6px;font-size:14px;font-weight:500;line-height:1}
 
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav a{display:grid;grid-template-columns:40px 1fr auto;gap:4px 12px;align-items:start;padding:12px;border-radius:16px;transition:background .25s var(--ease)}
@@ -53,6 +54,16 @@ img{display:block;max-width:100%}
 .nav .logo{grid-row:span 2;width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:var(--tint-2);color:var(--ink-2)}
 .nav .logo img{width:100%;height:100%}
 .nav .logo svg{width:20px;height:20px}
+/* цвета пульта среды: тёмный фон, лаймовый акцент */
+.nav .t-ai .logo{background:#172022;color:#c6f24e}
+/* искры ИИ вспыхивают по очереди: один раз после загрузки, при наведении и когда раздел открыт */
+@media (prefers-reduced-motion:no-preference){
+  .t-ai .logo.play path{animation:ai-spark .8s cubic-bezier(.6,0,.2,1)}
+  .t-ai .logo path:nth-child(1){transform-origin:12px 10px}
+  .t-ai .logo path:nth-child(2){transform-origin:19px 18px}
+  .t-ai .logo.play path:nth-child(2){animation-delay:.18s}
+}
+@keyframes ai-spark{45%{transform:rotate(45deg) scale(.35);opacity:.6}100%{transform:rotate(90deg)}}
 .nav .t{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
 .nav .y{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;line-height:1.5}
 .nav .d{grid-column:2 / 4;font-size:13px;color:var(--ink-2);line-height:1.4}
@@ -138,8 +149,6 @@ img{display:block;max-width:100%}
 .job .org{font-size:15px;color:var(--ink-2)}
 .job p{margin-top:8px;font-size:15px;color:var(--ink-2);max-width:62ch}
 
-.contact{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:40px 24px 32px}
-.contact h2{font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1.05;max-width:16ch}
 .btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;flex:none;transition:background .2s}
 @media(hover:hover){.btn:hover{background:var(--accent)}}
 
@@ -255,8 +264,6 @@ img{display:block;max-width:100%}
   .card,.grid.three .card{flex:0 0 86%;min-width:0}
   .duo{grid-template-columns:1fr}
   .job{padding:20px}
-  .contact{flex-direction:column;align-items:flex-start;padding:32px 8px 24px}
-  .contact h2{font-size:30px}
 }
 
 .side-foot a{transition:color .2s}
@@ -295,10 +302,6 @@ img{display:block;max-width:100%}
   background:radial-gradient(circle at 100% 0,transparent calc(var(--notch-r) - .5px),var(--paper) var(--notch-r))}
 .me-tools::before{left:0;top:calc(var(--notch-r) * -1)}
 .me-tools::after{left:100%;bottom:0}
-/* резюме поверх фото справа от инструментов, фото без второго выреза */
-.me-photo .cv{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px 0 12px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s}
-.me-photo .cv svg{width:16px;height:16px}
-@media(hover:hover){.me-photo .cv:hover{background:#fff}}
 .me-tools .chip{width:18px;height:18px}
 .me-tools .chip>*{width:18px!important;height:18px!important}
 
@@ -336,7 +339,6 @@ img{display:block;max-width:100%}
       <figure class="me-photo">
         <img src="assets/me/portrait.webp" alt="Dmitrii Alekseenko" width="960" height="1200">
         <a class="lang" href="index.html" hreflang="ru" lang="ru" aria-label="Русская версия"><span class="txt">RU</span></a>
-        <a class="cv" href="cv/Dmitrii-Alekseenko-CV.pdf" download aria-label="Download CV, PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CV</a>
         <figcaption class="me-tools" aria-label="I work with Claude Code, Codex, Storybook and GitHub"><span class="chip" title="Claude Code" aria-label="Claude Code"><svg  viewBox="0 0 24 24" fill="#D97757" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span class="chip" title="Codex" aria-label="Codex"><svg viewBox="0 0 24 24" fill="none" stroke="#0f1015" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.217 19.384a3.501 3.501 0 0 0 6.783 -1.217v-5.167l-6 -3.35"/><path d="M5.214 15.014a3.501 3.501 0 0 0 4.446 5.266l4.34 -2.534v-6.946"/><path d="M6 7.63c-1.391 -.236 -2.787 .395 -3.534 1.689a3.474 3.474 0 0 0 1.271 4.745l4.263 2.514l6 -3.348"/><path d="M12.783 4.616a3.501 3.501 0 0 0 -6.783 1.217v5.067l6 3.45"/><path d="M18.786 8.986a3.501 3.501 0 0 0 -4.446 -5.266l-4.34 2.534v6.946"/><path d="M18 16.302c1.391 .236 2.787 -.395 3.534 -1.689a3.474 3.474 0 0 0 -1.271 -4.745l-4.308 -2.514l-5.955 3.42"/></svg></span><span class="chip" title="Storybook" aria-label="Storybook"><svg  viewBox="0 0 24 24" fill="#FF4785" aria-hidden="true"><path d="M16.71.243l-.12 2.71a.18.18 0 00.29.15l1.06-.8.9.7a.18.18 0 00.28-.14l-.1-2.76 1.33-.1a1.2 1.2 0 011.279 1.2v21.596a1.2 1.2 0 01-1.26 1.2l-16.096-.72a1.2 1.2 0 01-1.15-1.16l-.75-19.797a1.2 1.2 0 011.13-1.27L16.7.222zM13.64 9.3c0 .47 3.16.24 3.59-.08 0-3.2-1.72-4.89-4.859-4.89-3.15 0-4.899 1.72-4.899 4.29 0 4.45 5.999 4.53 5.999 6.959 0 .7-.32 1.1-1.05 1.1-.96 0-1.35-.49-1.3-2.16 0-.36-3.649-.48-3.769 0-.27 4.03 2.23 5.2 5.099 5.2 2.79 0 4.969-1.49 4.969-4.18 0-4.77-6.099-4.64-6.099-6.999 0-.97.72-1.1 1.13-1.1.45 0 1.25.07 1.19 1.87z"/></svg></span><span class="chip" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="#181717" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></figcaption>
       </figure>
       <div>
@@ -350,12 +352,13 @@ img{display:block;max-width:100%}
       <a class="ic" href="https://t.me/dmalxux" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4 6 6 4-16-18 7 4 2 2 6 3-4"/></svg></a>
           <a class="ic" href="https://www.behance.net/dmalxux" aria-label="Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099.268-.06.523-.169.751-.322.218-.146.391-.347.503-.584.128-.289.19-.603.182-.919a1.85 1.85 0 0 0-.629-1.578 2.534 2.534 0 0 0-1.643-.475H3.581v3.977h3.131Zm13.067-6.52a2.256 2.256 0 0 0-1.752-.644 2.611 2.611 0 0 0-1.27.272 2.49 2.49 0 0 0-.809.66 2.358 2.358 0 0 0-.426.85 3.94 3.94 0 0 0-.142.787h4.779a3.342 3.342 0 0 0-.38-1.925ZM6.53 9.865a2.162 2.162 0 0 0 1.3-.38 1.395 1.395 0 0 0 .504-1.234 1.587 1.587 0 0 0-.168-.776 1.214 1.214 0 0 0-.453-.47 1.817 1.817 0 0 0-.645-.233 4.144 4.144 0 0 0-.758-.064H3.581v3.157H6.53ZM15.31 5.25h5.986v1.459H15.31V5.25Z"/></svg></a>
           <a class="ic" href="https://ru.pinterest.com/dmalxux/" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
+      <a class="ic ic-cv" href="cv/Dmitrii-Alekseenko-CV.pdf" download aria-label="Download CV, PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CV</a>
     </div>
   </div>
 
   <nav class="nav" aria-label="Projects">
     <a href="#data-platform" class="t-dp"><span class="logo"><img src="assets/logos/products/data-platform.png" alt=""></span><span class="t">Data Platform</span><span class="d">Design Ops and a metrics map</span></a>
-    <a href="#crm" class="t-crm"><span class="logo"><img src="assets/logos/products/crm.png" alt=""></span><span class="t">CRM Platform</span><span class="d">3,000 users a month</span></a>
+    <a href="#crm" class="t-crm"><span class="logo"><img src="assets/logos/products/crm.png" alt=""></span><span class="t">CRM Platform</span><span class="d">Agent scenario, twice as fast</span></a>
     <a href="#service-e" class="t-se"><span class="logo"><img src="assets/logos/products/service-e.png" alt=""></span><span class="t">Service E</span><span class="d">Signing and encryption</span></a>
     <a href="#card" class="t-card"><span class="logo"><img src="assets/logos/products/card.svg" alt=""></span><span class="t">Card Platform</span><span class="d">Client cards in one window</span></a>
     <a href="#collection" class="t-col"><span class="logo"><img src="assets/logos/products/collection.svg" alt=""></span><span class="t">Collection Service</span><span class="d">Streamlined debt collection</span></a>
@@ -527,7 +530,6 @@ img{display:block;max-width:100%}
   <section class="panel t-exp" id="exp">
     <header class="p-head">
       <div><h2 class="p-title">Experience</h2></div>
-      <a class="p-link" href="cv/Dmitrii-Alekseenko-CV.pdf" download aria-label="Download CV, PDF">CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
     </header>
     <div class="xp-list">
       <div class="xp">
@@ -546,10 +548,6 @@ img{display:block;max-width:100%}
         <button class="xp-row" type="button" aria-expanded="false" aria-controls="xp3"><img class="co" src="assets/logos/upakuem.png" alt=""><b>Before design</b><span class="xp-role">Management, marketing</span><span class="xp-when">2019 — 2021</span><svg class="xp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="xp-body" id="xp3"><div><p>Where I picked up the habit of counting money and speaking the language of business.</p></div></div>
       </div>
-    </div>
-    <div class="contact">
-      <h2>Tell me about your product.</h2>
-      <a class="btn" href="mailto:dmalxux@gmail.com">Get in touch</a>
     </div>
   </section>
 
@@ -596,6 +594,16 @@ const p=vid.play();if(p)p.catch(fin)})()
 document.querySelectorAll('.xp-row').forEach(b=>b.addEventListener('click',()=>{
   const it=b.closest('.xp'),on=!it.classList.contains('open'); it.classList.toggle('open',on); b.setAttribute('aria-expanded',on);
 }));
+</script>
+<script>
+// иконка «Дизайн-среда с ИИ»: искры вспыхивают один раз на событие
+(()=>{const a=document.querySelector('.nav .t-ai'),l=a&&a.querySelector('.logo');if(!l)return
+const last=l.querySelector('path:last-child'),play=()=>l.classList.add('play')
+last.addEventListener('animationend',()=>l.classList.remove('play'))
+a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play()})
+let on=a.classList.contains('on')
+new MutationObserver(()=>{const n=a.classList.contains('on');if(n&&!on)play();on=n}).observe(a,{attributes:true,attributeFilter:['class']})
+setTimeout(play,1600)})()
 </script>
 </body>
 </html>
