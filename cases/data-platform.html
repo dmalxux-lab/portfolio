@@ -1,369 +1,151 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="alternate" hreflang="en" href="data-platform-en.html">
-<title>Data Platform — кейс · Дмитрий Алексеенко</title>
-<meta name="description" content="Кейс Data Platform: внутренняя платформа данных без метрик и с перегруженным интерфейсом.">
-<link rel="icon" href="../favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Platform | Дмитрий Алексеенко</title><meta name="description" content="Проектирую внутренние системы банка: каталог данных, CRM, карты и взыскание. Кейсы, результаты и резюме."><link rel="alternate" hreflang="en" href="data-platform-en.html"><link rel="icon" href="../favicon.png">
+<script>try{document.documentElement.dataset.theme=localStorage.mono||'dark'}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Bangers&text=PRACTIEYO!US&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)}
-:focus:not(:focus-visible){outline:none}
-/* Страница кейса по мотивам bai.framer.website: узкая колонка, шапка с аватаром
-   по центру, экраны на тинт-плашках продукта. Токены общие с index.html. */
-:root{
-  --ink:#0f1015; --ink-2:#4a4c57; --ink-3:#8a8c97;
-  --paper:#fff; --line:#eaebf1; --soft:#f5f6f9;
-  --accent:#5b64c9;
-  --col:880px;
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
-.t-dp{--tint:#eceffd;--tint-2:#d9dffb}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.55}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+*,*::before,*::after{box-sizing:border-box}*{margin:0}
+:root{color-scheme:dark;--bg:#0e0e0e;--card:#18181a;--cell:#1f1f23;--edge:#26262a;--line:#2c2c31;--ink:#f1f1f2;--ink-2:#b5b5b9;--ink-3:#8b8b92;--link:#6ea0ff;--btn:#f4f4f5;--btn-e:#a9a9ae;--btn-i:#18181a;--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f6f7;--card:#fff;--cell:#f1f1f4;--edge:#dedee3;--line:#dedee3;--ink:#121214;--ink-2:#4b4b52;--ink-3:#6d6d76;--link:#2360d8;--btn:#18181a;--btn-e:#5b5b63;--btn-i:#fff}
+@view-transition{navigation:auto}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.16s}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}body{font:400 16px/26px Geist,system-ui,sans-serif;letter-spacing:-.01em;background:var(--bg);color:var(--ink-2);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img,svg,video{display:block}ul{list-style:none;padding:0}h1,h3,b{color:var(--ink);font-weight:500}h3,b{font-size:16px;line-height:20px}p{text-wrap:pretty}
+svg:not(.st svg){fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}svg{width:20px;height:20px;flex:none}:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:12px}
+.page{width:min(1000px,100% - 96px);margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start}
+/* визитка */
+aside{position:sticky;top:48px;display:grid;gap:8px;padding:0 0 24px}.vc{background:var(--card);border-radius:20px;padding:8px}
+.ph{width:100%;height:auto;aspect-ratio:224/232;object-fit:cover;object-position:50% 12%;border-radius:14px}
+.vt{padding:16px 8px 8px}h1,.nmh{display:block;font-weight:500;font-size:22px;line-height:28px;letter-spacing:-.03em;white-space:nowrap}.vt>p{font-size:15px;line-height:22px;margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(3,auto);margin:16px 0;padding:12px 0;border-block:1px dashed var(--line)}.nums div+div{border-left:1px dashed var(--line);padding-left:10px}.nums b{display:block;font-size:18px;line-height:24px}.nums span{font-size:12px;line-height:16px;color:var(--ink-3)}
+.fact{display:grid;gap:8px;font-size:14px;line-height:20px}.fact li{display:flex;gap:8px;align-items:center}.fact svg{width:18px;height:18px}.fact img{width:16px;height:16px;border-radius:4px}
+.open{display:flex;gap:6px;margin-bottom:8px;font-size:13px;line-height:28px;color:var(--ink)}.open span{padding:0 10px;border-radius:14px;background:var(--cell);white-space:nowrap}.open i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35c46a;margin-right:7px;vertical-align:1px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.key{display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge),0 4px 0 var(--edge);margin-bottom:4px}
+.key,.go{position:relative;transition:transform .12s,box-shadow .12s,background .12s,color .12s}.key::before,.go::before{content:"";position:absolute;inset:0 0 -5px}
+.key .kcv{color:inherit;font-size:15px;line-height:20px;font-weight:600;letter-spacing:.01em}.key em{position:absolute;left:50%;bottom:calc(100% + 10px);z-index:4;padding:0 10px;border-radius:8px;background:var(--btn);color:var(--btn-i);font:500 13px/26px Geist,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,4px);transition:opacity .12s,transform .12s}.key em::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--btn);border-bottom:0}.key:focus-visible em{opacity:1;transform:translate(-50%,0)}
+.rl{display:block;height:20px;overflow:hidden;line-height:20px;margin:auto}.rl span{display:block;text-shadow:0 20px 0 currentColor}
 
-/* ---------- шапка ---------- */
-.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.top-in{max-width:calc(var(--col) + 48px);margin:0 auto;padding:0 24px;height:80px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.back{justify-self:start;display:inline-flex;align-items:center;gap:6px;height:44px;margin-left:-4px;font-size:15px;font-weight:600;color:var(--ink-2);transition:background .2s,color .2s}
-@media(hover:hover){.back:hover{color:var(--ink)}}
-.back svg{width:18px;height:18px}
-.me{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;letter-spacing:-.01em}
-.me img{width:40px;height:40px;border-radius:12px;object-fit:cover;transition:transform .3s var(--ease)}
-@media(hover:hover){.me:hover img{transform:scale(1.06)}}
-.yr{justify-self:end;font-size:15px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-
-/* ---------- колонка ---------- */
-.col{max-width:calc(var(--col) + 48px);margin:0 auto;padding:0 24px}
-.hero{padding:80px 0 0}
-.hero h1{font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:1.02}
-.lead{margin-top:24px;font-size:18px;color:var(--ink-2);max-width:62ch}
-.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 40px;margin-top:32px;font-size:14px}
-.facts dt{color:var(--ink-3)}
-.facts dd{margin-top:2px;font-weight:600}
-
-.sec{margin-top:72px}
-.sec h2{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
-.sec p{margin-top:8px;color:var(--ink-2);max-width:66ch}
-.sec p b{color:var(--ink);font-weight:600}
-
-/* плашка с экранами: тинт продукта, экраны белыми карточками */
-.plate{margin-top:24px;background:var(--tint);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:24px}
-.plate img{width:100%;border-radius:12px;box-shadow:0 8px 24px rgba(15,16,21,.06)}
-.cover{width:100%;border-radius:24px}
-.plate img,.cover{cursor:zoom-in}
-.lb img{cursor:pointer}
-.cap{margin-top:12px;font-size:13px;color:var(--ink-3)}
-
-/* решения: нумерованный список без карточек */
-.steps{margin-top:24px;display:grid;gap:0}
-.steps li:last-child{border-bottom:0}
-.steps li{list-style:none;display:grid;grid-template-columns:40px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.steps .n{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;padding-top:2px}
-.steps .t{font-weight:600}
-.steps .w{margin-top:2px;font-size:15px;color:var(--ink-2)}
-.steps{padding:0}
-.steps.plain li{grid-template-columns:1fr}
-
-/* артефакты: сетка превью, клик открывает кадр */
-.arts{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.arts button{padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--soft);aspect-ratio:3/2;cursor:zoom-in}
-.arts img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
-@media(hover:hover){.arts button:hover img{transform:scale(1.04)}}
-/* просмотрщик: экраны листаются стрелками на экране и клавишами ← → */
-.lb{outline:0;margin:0;border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:transparent;overflow:hidden}
-.lb::backdrop{background:rgba(15,16,21,.86)}
-.lb[open]{display:grid;place-items:center}
-.lb img{max-width:min(1400px,calc(100vw - 160px));max-height:calc(100vh - 120px);width:auto;height:auto;border-radius:16px;background:#fff}
-.lb-btn{position:fixed;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:background .2s}
-@media(hover:hover){.lb-btn:hover{background:rgba(255,255,255,.28)}}
-.lb-btn svg{width:22px;height:22px}
-.lb-x{top:16px;right:16px}
-.lb-prev{left:24px;top:50%;margin-top:-24px}
-.lb-next{right:24px;top:50%;margin-top:-24px}
-.lb-n{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);font-size:14px;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
-.lb.one .lb-prev,.lb.one .lb-next,.lb.one .lb-n{display:none}
-@media (max-width:860px){.lb img{max-width:calc(100vw - 32px);max-height:calc(100vh - 160px);border-radius:10px}.lb-prev,.lb-next{top:auto;bottom:12px;margin-top:0}.lb-prev{left:16px}.lb-next{right:16px}.lb-n{bottom:26px}}
-
-/* результат */
-.nums{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.num{background:var(--soft);border-radius:20px;padding:24px}
-.num .big{font-size:32px;font-weight:700;letter-spacing:-.035em;line-height:1;white-space:nowrap}
-.num .d{margin-top:12px;font-size:14px;color:var(--ink-2);line-height:1.45}
-.nums.n2,.nums.n4{grid-template-columns:repeat(2,1fr)}
-
-/* цепочка «боль → решение → метрика»: строки без карточек, как у списка решений */
-.chain{margin-top:24px;border-top:1px solid var(--line)}
-.chain .r{display:grid;grid-template-columns:184px 1fr 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
-.chain.k2 .r{grid-template-columns:184px 1fr}
-.chain .h{padding:12px 0;font-size:13px;color:var(--ink-3)}
-.chain .s{font-weight:600}
-.chain .p{color:var(--ink-2)}
-
-/* было / сделал и воронка поиска */
-.ba{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bc,.fun{background:var(--soft);border-radius:20px;padding:24px}
-.k{font-size:13px;color:var(--ink-3)}
-.sec .bc p{margin-top:8px;font-size:15px;color:var(--ink)}
-.fun{margin-top:12px;display:grid;gap:16px}
-.fh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.fh .k{font-size:15px;font-weight:600;color:var(--ink)}
-.fs{font-size:14px;color:var(--ink-2);white-space:nowrap}
-.fs b{font-weight:600;color:var(--ink)}
-.fun .l{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--ink-2)}
-.fun .v{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.fun .bar{margin-top:8px;height:12px;border-radius:6px;background:var(--tint)}
-.fun .bar i{display:block;height:100%;border-radius:6px;background:var(--accent)}
-.fun .cap{margin-top:0}
-
-/* табло решений: слева главная цифра каждого решения, справа подробности одной высоты */
-.board{margin-top:12px;display:grid;grid-template-columns:272px 1fr;gap:8px;background:var(--soft);border-radius:24px;padding:8px}
-.bnav{display:flex;flex-direction:column;gap:4px}
-.bi{display:grid;grid-template-columns:1fr;gap:2px;flex:1;align-content:center;text-align:left;padding:10px 16px;border:0;border-radius:16px;background:transparent;font:inherit;color:var(--ink-2);cursor:pointer;transition:background .2s}
-@media(hover:hover){.bi:hover{background:rgba(255,255,255,.6)}}
-.bi[aria-selected="true"]{background:var(--paper);box-shadow:0 1px 2px rgba(15,16,21,.06)}
-.bn{font-size:13px;color:var(--ink-3)}
-.bh{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
-.bl{font-size:13px;line-height:1.35}
-.board{align-items:stretch}
-.bdet{height:512px}
-.bdet::after{content:"";position:absolute;left:0;right:12px;bottom:0;height:24px;border-radius:0 0 16px 16px;background:linear-gradient(rgba(255,255,255,0),var(--paper));pointer-events:none}
-.bdet{position:relative;background:var(--paper);border-radius:16px;min-height:0}
-.bp{position:absolute;inset:0;overflow-y:auto;padding:24px;visibility:hidden;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
-.bp.on{visibility:visible}
-.bt{font-size:16px;font-weight:600}
-.bm{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:104px;padding:16px;border-radius:12px;background:var(--soft);align-content:center}
-.bm b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
-.bm span{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--ink-2)}
-.bwd{margin-top:24px;display:grid;gap:16px}
-.bwd>div{position:relative;display:grid;grid-template-columns:120px 1fr;gap:16px;padding-left:20px}
-.bwd>div::before{content:"";position:absolute;z-index:1;left:0;top:7px;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink-3);background:var(--paper)}
-.bwd>div:not(:last-child)::after{content:"";position:absolute;left:3.25px;top:11px;bottom:-27px;width:1.5px;background:var(--line)}
-.bwd>div:last-child::before{background:var(--accent);box-shadow:none}
-.bwd dt{padding-top:1px}
-.bwd dt{font-size:13px;color:var(--ink-3)}
-.bwd dd{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
-/* схема ViewRule */
-.arch .bc>p{margin-top:12px;font-size:14px;color:var(--ink-2)}
-.tree{margin-top:12px;display:grid;gap:8px;justify-items:start}
-.node{padding:4px 10px;border-radius:8px;background:var(--paper);font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
-.kids{display:flex;flex-wrap:wrap;gap:6px;margin-left:12px;padding-left:12px;border-left:1.5px solid var(--line)}
-.kids span{padding:4px 8px;border-radius:6px;background:var(--paper);font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-2)}
-.grp{margin-left:12px;padding:12px;border-radius:12px;background:var(--tint);border:1.5px solid var(--tint-2)}
-.gh{font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
-.gh small{display:block;margin-top:2px;font:400 12px/1.4 Manrope,system-ui,sans-serif;color:var(--ink-3)}
-.grp .kids{margin:8px 0 0;padding:0;border-left:0}
-.cmp [data-l]::before{content:attr(data-l);display:none;font-size:12px;color:var(--ink-3)}
-/* схема ценности: время одной проверки и формула денег */
-.vsch{margin-top:24px;display:grid;gap:12px}
-.vblk{background:var(--soft);border-radius:20px;padding:24px}
-.vh{font-size:15px;font-weight:600}
-.vrow{margin-top:16px;display:grid;grid-template-columns:56px 1fr 176px;gap:6px 16px;align-items:center}
-.vl{font-size:13px;color:var(--ink-3)}
-.vbar{display:flex;height:40px;border-radius:10px;overflow:hidden}
-.vbar span{display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap}
-.vbar .old{background:var(--tint-2);color:var(--ink)}
-.vbar .new{background:var(--accent);color:#fff}
-.vbar .gain{border:1.5px dashed var(--accent);border-left:0;border-radius:0 10px 10px 0;color:var(--accent)}
-.vn{font-size:12px;line-height:1.35;color:var(--ink-3)}
-.vf{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.vf i{font-style:normal;font-size:18px;color:var(--ink-3)}
-.vt{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;background:var(--paper);font-size:12px;line-height:1.3;color:var(--ink-2)}
-.vt b{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.vt.mid{background:var(--tint)}
-.vt.res{background:var(--ink);color:rgba(255,255,255,.7)}
-.vt.res b{font-size:24px;color:#fff}
-/* тултип у заголовка */
-.hq{position:relative;display:flex;align-items:center;gap:4px}
-.tip{display:inline-flex}
-.tip-b{width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink-3);cursor:help;transition:background .2s,color .2s}
-.tip-b svg{width:18px;height:18px}
-@media(hover:hover){.tip-b:hover{background:var(--soft);color:var(--ink)}}
-.tip-t{position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;width:min(340px,100%);padding:12px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;pointer-events:none}
-.tip:hover .tip-t,.tip:focus-within .tip-t{opacity:1;visibility:visible}
-/* сценарии: частота проверок → деньги */
-.scen{margin-top:16px;display:grid;gap:8px}
-.sr{display:grid;grid-template-columns:120px 1fr 184px;align-items:center;gap:16px}
-.si{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:12px 16px}
-.si b{min-width:20px;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.si span{font-size:13px;line-height:1.35;color:var(--ink-2)}
-.ar{position:relative;display:block;height:1.5px;background:var(--ink-3)}
-.ar em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px 10px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-style:normal;font-size:13px;white-space:nowrap;color:var(--ink-2)}
-.sr.base .ar em{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent);font-weight:600}
-.ar::after{content:"";position:absolute;right:0;top:50%;width:8px;height:8px;border-top:1.5px solid var(--ink-3);border-right:1.5px solid var(--ink-3);transform:translateY(-50%) rotate(45deg)}
-.so b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
-.so span{display:block;margin-top:2px;font-size:13px;color:var(--ink-2)}
-.sr.base .si{background:var(--tint)}
-.sr.sh{font-size:13px;color:var(--ink-3)}
-.sr.sh .ah{text-align:center}
-.sr.base .ar,.sr.base .ar::after{background:var(--accent);border-color:var(--accent)}
-.sr.base .ar::after{background:none}
-/* сводка эффекта стеклом поверх обложки */
-.cov{position:relative;padding-bottom:68px}
-.cov .hero-n{position:absolute;left:24px;right:24px;bottom:68px;margin:0;transform:translateY(50%)}
-.cov .hero-n .num{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(15,16,21,.08)}
-/* ценность на первом экране и цепочка метода */
-.hero-n{margin-top:32px}
-.hero-n .big{font-size:28px}
-.vchain{margin-top:24px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:32px}
-.vchain li{position:relative;display:flex;flex-direction:column;background:var(--soft);border-radius:16px;padding:16px}
-.vchain .d{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--ink-2)}
-.vchain .f{display:block;margin-top:auto;padding-top:12px;font-size:12px;line-height:1.35;color:var(--ink-3)}
-.vchain li:last-child .d{color:rgba(255,255,255,.75)}
-.vchain li:last-child .f{color:rgba(255,255,255,.55)}
-.vchain li:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:16px;height:1.5px;background:var(--ink-3)}
-.vchain li:not(:last-child)::before{content:"";position:absolute;right:-24px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-top:1.5px solid var(--ink-3);border-right:1.5px solid var(--ink-3);transform:rotate(45deg)}
-.vchain .k{display:block;font-size:13px;color:var(--ink-3)}
-.vchain b{display:block;margin-top:8px;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-.vchain li:last-child{background:var(--ink);color:#fff;padding:20px}
-.vchain li:last-child .k{color:rgba(255,255,255,.6)}
-.vchain li:last-child b{font-size:34px;letter-spacing:-.035em}
-/* расчёт в деньгах */
-.sec h3{margin-top:40px;font-size:16px;font-weight:600;letter-spacing:-.01em}
-.quote{margin:16px 0 0;padding:24px;background:var(--tint);border-radius:20px;font-size:18px;line-height:1.45;letter-spacing:-.01em}
-.quote span{display:block;margin-top:8px;font-size:13px;letter-spacing:0;color:var(--ink-3)}
-.path{margin-top:8px;padding-left:20px;font-size:15px}
-.path li+li{margin-top:4px}
-.calc.as .r{grid-template-columns:184px 96px 1fr}
-.calc.as .r>:not(:first-child){text-align:left}
-.calc.as .r>:last-child{color:var(--ink-2)}
-.nums.money .big{font-size:28px}
-
-.calc{margin-top:24px;border-top:1px solid var(--line);font-size:15px}
-.calc .r{display:grid;grid-template-columns:1fr 136px 136px;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.calc .r>:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-.calc .h{font-size:13px;color:var(--ink-3)}
-.calc .tot{font-weight:600;border-bottom:0}
-.formula{margin-top:24px;background:var(--soft);border-radius:20px;padding:24px;font-size:15px;color:var(--ink-2)}
-.formula b{display:block;margin-bottom:4px;font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-
-/* следующий кейс */
-.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;margin-top:96px;background:var(--soft);border-radius:24px;overflow:hidden;transition:background .25s var(--ease)}
-@media(hover:hover){.next:hover{background:#eceef3}}
-.next .txt{padding:40px;display:flex;flex-direction:column;justify-content:center}
-.next .k{font-size:13px;color:var(--ink-3)}
-.next .t{margin-top:12px;font-size:36px;font-weight:700;letter-spacing:-.035em;line-height:1.05}
-.next .d{margin-top:12px;font-size:16px;color:var(--ink-2);line-height:1.5}
-.next .go{margin-top:24px;font-size:15px;font-weight:600;color:var(--ink)}
-.next .go i{font-style:normal;display:inline-block;transition:transform .3s var(--ease)}
-@media(hover:hover){.next:hover .go i{transform:translateX(4px)}}
-.next .pv{position:relative;min-height:300px;overflow:hidden}
-.next .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .6s var(--ease)}
-@media(hover:hover){.next:hover .pv img{transform:scale(1.03)}}
-main.col{padding-bottom:96px}
-
-/* появление */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
-
-@media (max-width:860px){
-  .top-in{padding:0 16px;height:64px}
-  .me span{display:none}
-  .col{padding:0 16px}
-  .facts{grid-template-columns:1fr;gap:12px}
-  .hero{padding-top:48px}
-  .hero h1{font-size:36px}
-  .lead{font-size:16px}
-  .sec{margin-top:56px}
-  .plate{padding:12px;gap:12px;border-radius:20px}
-  .plate img{border-radius:8px}
-  .arts{grid-template-columns:1fr 1fr}
-  .nums,.nums.n2,.nums.n4{grid-template-columns:1fr}
-  .board{grid-template-columns:1fr;border-radius:20px;height:auto}
-  .bdet{height:440px}
-  .bwd>div{grid-template-columns:1fr;gap:2px}
-  .bm{grid-template-columns:1fr 1fr;height:auto;gap:12px 16px}
-  .bm b{font-size:20px}
-  .bp{padding:20px}
-  .chain .r,.chain.k2 .r{grid-template-columns:1fr;gap:4px}
-  .chain .h{display:none}
-  .vchain{grid-template-columns:1fr;gap:28px}
-  .vblk{padding:16px}
-  .vrow{grid-template-columns:1fr}
-  .vn{grid-column:1}
-  .vbar .gain{font-size:12px}
-  .vchain li:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-22px;width:1.5px;height:16px}
-  .vchain li:not(:last-child)::before{right:auto;left:21px;top:auto;bottom:-22px;margin-top:0;transform:rotate(135deg)}
-  .sr{grid-template-columns:40px 1fr 112px;gap:8px}
-  .so{text-align:right}
-  .sr.sh span:last-child{text-align:right}
-  .ar em{font-size:12px;padding:2px 8px}
-  .si{padding:10px 12px;gap:10px}
-  .si b{font-size:22px}
-  .so b{font-size:18px}
-  .cov{padding-bottom:0}
-  .cov .hero-n{position:static;margin-top:12px;transform:none}
-  .cov .hero-n .num{background:var(--soft);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none}
-  .cmp [data-l]::before{display:block;margin-top:4px}
-  .ba{grid-template-columns:1fr}
-  .fh{flex-direction:column;gap:4px}
-  .calc .r{grid-template-columns:1fr auto;gap:2px 16px}
-  .calc .r>:first-child{grid-column:1 / -1}
-  .calc .r>:nth-child(2){text-align:left;color:var(--ink-3)}
-  .calc.as .r{grid-template-columns:1fr auto}
-  .calc.as .r>:first-child{grid-column:auto}
-  .calc.as .r.h{display:none}
-  .calc.as .r>:nth-child(2){text-align:right;color:var(--ink)}
-  .calc.as .r>:last-child{grid-column:1 / -1;font-size:14px}
-  .quote{font-size:16px;padding:20px}
-  .next{margin-top:64px;grid-template-columns:1fr}
-  .next .pv{order:-1;min-height:220px}
-  .next .txt{padding:24px}
-  .next .t{font-size:28px}
-}
-</style>
-<link rel="stylesheet" href="../assets/cv-float.css">
-</head>
-<body class="t-dp">
-
-<header class="top"><div class="top-in">
-  <a class="back" href="../index.html#data-platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Назад</a>
-  <a class="me" href="../index.html" aria-label="Дмитрий Алексеенко, на главную"><img src="../avatar-v3.jpg" alt=""></a>
-  <span class="yr">2026</span>
-</div></header>
-
-<main class="col">
-  <section class="hero rv">
-    <h1>Data Platform</h1>
-    <p class="lead">Внутренний каталог данных банка, 1&nbsp;300 пользователей в месяц. Ищу, где пользователи теряют время, и считаю, сколько стоит решение: в продуктовых метриках и в деньгах.</p>
-    <dl class="facts">
+.go{height:44px;border-radius:12px;background:var(--btn);color:var(--btn-i);box-shadow:0 4px 0 var(--btn-e);margin-bottom:4px;display:grid;align-items:center;text-align:center;font-weight:500;font-size:15px}
+/* разделы */
+main{padding:48px 0 96px;min-width:0}section+section{margin-top:72px}h2{display:inline-block;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:24px;font-weight:500;color:var(--ink);margin-bottom:20px}
+.say p+p{margin-top:16px}.say b{font:inherit}.say a{color:var(--link)}.co{white-space:nowrap;color:var(--ink)}.co img{display:inline-block;width:20px;height:20px;border-radius:6px;vertical-align:-4px;margin:0 6px 0 2px}
+.wh{display:flex;justify-content:space-between;align-items:start}.ars{display:flex;gap:4px}.ar{transition:background .12s,color .12s;width:32px;height:32px;padding:0;border:0;border-radius:10px;display:grid;place-items:center;background:var(--card);color:var(--ink);cursor:pointer}.ar svg{width:16px;height:16px}.ar:disabled{opacity:.4;cursor:default}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;mask:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}.wh:has(.ar:last-child:disabled)+.rail{mask:none}.rail::-webkit-scrollbar{display:none}.rail.drag{scroll-snap-type:none;cursor:grabbing}.rail.drag a{pointer-events:none}
+.it{flex:none;width:min(520px,100%);scroll-snap-align:start;background:var(--card);border-radius:20px;padding:6px}.cover,.pic{display:block;width:100%;aspect-ratio:16/10;border-radius:14px}.cover{object-fit:cover;background:#dfe6f2}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 10px 8px}.ct p{font-size:14px;line-height:20px;margin-top:2px}.ct a{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--cell);color:var(--ink)}.ct svg{width:16px;height:16px}.go2{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--cell);color:var(--ink)}.tk .go2 svg{width:16px;height:16px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sk li{display:flex;gap:12px;align-items:center;padding:6px 14px 6px 6px;border-radius:16px;background:var(--card)}.sk i{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--cell);color:var(--ink)}.sk .c{stroke:var(--link)}.sk .f{fill:var(--link)}
+.xp{display:block;width:140px;height:5px;margin-top:6px;background:var(--edge);-webkit-mask:repeating-linear-gradient(90deg,#000 0 5px,#0000 0 7px);mask:repeating-linear-gradient(90deg,#000 0 5px,#0000 0 7px)}.xp u{display:block;height:100%;background:var(--link);clip-path:inset(0);transition:clip-path .8s steps(16);transition-delay:calc(var(--n,0)*90ms)}
+.a{transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:no-preference){.run .a,.sk li:hover .a{animation:.7s cubic-bezier(.4,0,.2,1) both}.run .a{animation-delay:calc(var(--n,0)*90ms)}.run .a1,.sk li:hover .a1{animation-name:a1}.run .a2,.sk li:hover .a2{animation-name:a2}.run .a3,.sk li:hover .a3{animation-name:a3;transform-origin:bottom}.run .a4,.sk li:hover .a4{animation-name:a4}.run .a5,.sk li:hover .a5{animation-name:a5}}
+@keyframes a1{25%{transform:translate(2px,-2px)}50%{transform:translate(0,-3px)}75%{transform:translate(-2px,-1px)}}@keyframes a2{0%{transform:translate(-10px,-10px)}50%{transform:translate(0,-10px)}}@keyframes a3{0%{transform:scaleY(.2)}}@keyframes a4{0%{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}@keyframes a5{to{transform:rotate(90deg)}}
+.z .xp u{clip-path:inset(0 100% 0 0);transition:none}.sk li:nth-child(n) u{transition-delay:calc(var(--n,0)*90ms)}.sk i{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--cell);color:var(--ink)}.sk p{font-size:13px;line-height:18px}
+details{background:var(--card);border-radius:16px}details+details{margin-top:8px}summary{display:flex;align-items:center;gap:12px;padding:6px;list-style:none;cursor:pointer;border-radius:16px}summary::-webkit-details-marker{display:none}summary img,.wr img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.nm{display:grid;flex:1;min-width:0}.nm>span{font-size:14px;line-height:20px}.wn{font-size:13px;line-height:20px;color:var(--ink-3);white-space:nowrap}.ch{width:32px;height:32px;margin-right:6px;border-radius:10px;display:grid;place-items:center;background:var(--cell);color:var(--ink)}.ch svg{width:16px;height:16px;transition:transform .2s var(--ease)}[open] .ch svg{transform:rotate(180deg)}
+.dt{padding:6px 16px 16px 62px;font-size:15px;line-height:23px}.end{flex:none;width:178px;padding:16px;border-radius:20px;background:var(--card);font-size:15px}.end b{display:block;margin-bottom:8px}.end a{display:flex;align-items:center;justify-content:space-between;height:40px;color:var(--ink-2)}.end svg{width:14px;height:14px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.st li{height:88px}.st a{height:100%;border-radius:16px;background:var(--card);transition:background .12s;display:grid;place-content:center;justify-items:center;gap:10px;font-size:12px;line-height:16px}.st svg{width:26px;height:26px;color:var(--ink)}.st li:nth-child(5) :is(svg,path){fill:var(--ink)}.st li:nth-child(3) svg{fill:none;stroke:currentColor}.st li:nth-child(3) path{fill:none;stroke:currentColor}
+.rs li{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}.rs li:last-child{border:0}.rs li>b{width:128px;flex:none;font-size:22px;line-height:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.rs p{font-size:14px;line-height:20px}
+.wr a{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}.wr a:last-child{border:0}.wr svg{width:16px;height:16px}
+.tgo{display:none}
+/* доклад, команда, образование, вне работы */
+.tk{display:block;background:var(--card);border-radius:20px;overflow:hidden}.fan{display:block;position:relative;aspect-ratio:16/7;overflow:hidden}.fan img{position:absolute;left:25%;top:16%;width:50%;height:auto;border-radius:12px;outline:1px solid #ffffff2e;outline-offset:-1px;transition:transform .45s var(--ease)}
+.fan img:nth-child(1){transform:translate(-40%,8%) rotate(-7deg)}.fan img:nth-child(2){transform:translate(40%,8%) rotate(7deg)}
+.tb{display:flex;align-items:center;gap:12px;padding:12px 16px 16px}.tb svg{width:16px;height:16px}
+.ed li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}.ed li:last-child{border:0}
+.tile{background:var(--card);border-radius:20px;padding:24px 16px 16px;text-align:center}.tile>b{display:block;margin-top:20px}.tile p{font-size:14px;line-height:20px}.stg{position:relative;width:min(208px,100%);aspect-ratio:1;margin:0 auto}.vin,.pads{width:100%;height:100%}.hw{position:absolute;inset:0;pointer-events:none;transition:opacity .25s}.off .hw{opacity:0}.hnd{position:absolute;left:76%;top:58%;width:44px;height:44px;margin:-5px 0 0 -17px;transition:translate .35s cubic-bezier(.4,0,.2,1)}.hnd svg{display:block;width:100%;height:100%;transform-origin:40% 12%;transition:scale .12s}.stg .hnd path{fill:#fff;stroke:#16131c;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.dn svg{scale:.84}.pads+.hw .hnd{left:37.5%;top:89%}
+.vin{border-radius:50%;cursor:grab;touch-action:none;display:grid;place-items:center;background:conic-gradient(from 20deg,#fff0,#ffffff38 8%,#fff0 18% 50%,#ffffff38 58%,#fff0 68%),repeating-radial-gradient(circle,#4a2f9c 0 2px,#553ab0 2px 4px)}.vin:active{cursor:grabbing}.vin svg{width:46%;height:46%;border-radius:50%;pointer-events:none}.vin svg *{stroke-linejoin:round}.vin text{stroke:none}.vin path:not([stroke]),.vin circle{stroke:none}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pads button{border:0;padding:0;border-radius:8px;background:var(--cell);box-shadow:inset 0 0 0 1px var(--edge);cursor:pointer;touch-action:manipulation;transition:background .25s}.pads .on{background:#cdf04a;transition:none}
+/* язык и тема: ярлычками у левого края визитки, на узком экране строкой над ней */
+.top{display:flex;justify-content:space-between}.top>*{width:36px;height:36px;padding:0;border:0;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--ink);font:500 14px/1 Geist,system-ui,sans-serif;cursor:pointer;transition:background .2s}.top svg{width:18px;height:18px}
+@media(min-width:801px){.top{position:fixed;z-index:5;left:clamp(6px,50vw - 548px,24px);top:48px;flex-direction:column;gap:8px}}
+@media(hover:hover){.st a:hover,.skl a:hover{background:var(--edge)}.ti a:hover{opacity:.7}.tk:hover img:nth-child(1){transform:translate(-46%,6%) rotate(-9deg)}.tk:hover img:nth-child(2){transform:translate(46%,6%) rotate(9deg)}.pads button:not(.on):hover{background:var(--edge)}.top>:hover,.ar:not(:disabled):hover{background:#2563eb;color:#fff}.key:hover,.go:hover{background:#2563eb;color:#fff;transform:translateY(-1px);box-shadow:0 5px 0 #1e3a8a}.key:hover em{opacity:1;transform:translate(-50%,0)}.go:hover .rl span{transform:translateY(-20px);transition:transform .28s cubic-bezier(.4,0,.2,1)}.bk svg{transition:transform .12s}.bk:hover svg{transform:translateX(-2px)}.nm b,.say a,.end a{transition:opacity .2s}.wr a:hover b,.say a:hover,.end a:hover{opacity:.75}}
+.key:active,.go:active{background:#2563eb;color:#fff;transform:translateY(3px);box-shadow:0 1px 0 #1e3a8a}
+@media(max-height:750px) and (min-width:801px){.ph{aspect-ratio:224/150;object-position:50% 18%}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*{transition:none!important}}
+.eb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.eb>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.eb h2{margin-bottom:16px}.eb .ed,.eb .wr{flex:1;width:100%;display:grid;grid-auto-rows:1fr;padding:0;border-radius:16px;background:var(--card)}.eb li,.eb .wr a{margin:0 16px;padding:10px 0;min-height:60px}.eb .wr img{width:36px;height:36px;border-radius:10px}@media(max-width:1020px){.eb{grid-template-columns:1fr;gap:40px}}
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rg{padding:0 16px;border-radius:16px;background:var(--card)}.rg h3{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:20px}.rg ul{padding:12px 0;display:grid;grid-template-columns:1fr 1fr}.rs li,.rs li:last-child{display:block;padding:2px 0;border:0}.rs li+li,.rs li+li:last-child{padding-left:16px;border-left:1px dashed var(--line)}.rs li:first-child{padding-right:12px}.rs li>b{width:auto!important;white-space:nowrap}.rs p{margin-top:2px;text-wrap:balance}@media(max-width:1080px){.rs{grid-template-columns:1fr}}@media(max-width:350px){.rs li:first-child{padding-right:6px}.rs li+li,.rs li+li:last-child{padding-left:10px}.rs p{font-size:12px;letter-spacing:-.02em}}@media(min-width:351px) and (max-width:374px){.rs p{font-size:13px}}
+@media(max-width:1020px){.sk{grid-template-columns:1fr}}
+@media(max-width:800px){.vc:has(.ph){display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:14px}.vc .ph{grid-row:1/3;border-radius:14px}.vc .vt{display:contents}.vt>:first-child{align-self:end}.vt>p{align-self:start}.vt .nums{grid-column:1/-1;margin:8px 8px;padding:10px 0}.vt .fact{grid-column:1/-1;padding:2px 8px 6px}body:not(.cs) main{display:flex;flex-direction:column}#work{order:-1}body:not(.cs) section#work{margin-top:0}body:not(.cs) .say{margin-top:56px}.tgo{display:grid;height:52px;margin-top:56px}.vt br{display:none}.page{display:block;width:min(500px,100% - 32px)}aside{position:static;padding:16px 0 0}.ph{aspect-ratio:1}main{padding-top:36px}section+section{margin-top:56px}.ars{display:none}.it{width:min(400px,88%)}.rail{mask:none}}
+@media(max-width:480px){.vc:has(.ph){grid-template-columns:76px minmax(0,1fr);column-gap:12px}.vc .vt>:first-child{font-size:min(20px,5.4vw);line-height:26px}.hnd{width:34px;height:34px;margin:-4px 0 0 -13px}.tile{padding:16px 8px 12px}.st{gap:6px}.dt{padding-left:16px}.wn{font-size:12px}.ch{display:none}.wn{padding-right:8px}.rs li>b{width:104px;font-size:19px}}
+.pic.wl img{width:100%;height:auto}
+.pic.agw{position:relative;padding:0;overflow:hidden;background:#dcefa6}.agh{display:block;width:100%;border-radius:inherit}
+.pic.wl{position:relative;padding:0;overflow:hidden;container-type:inline-size;background:#dcefa6}
+.wall{position:absolute;left:50%;top:50%;width:136cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw;transform:translate(-50%,-50%) rotate(-10deg)}.wall>span{display:grid;gap:1.8cqw;align-content:start}.wall>span:nth-child(2){margin-top:-8cqw}.pic.wl img{border-radius:1.3cqw}
+.wl.play .wall>span{animation:up 5s cubic-bezier(.16,.8,.2,1)}.wl.play .wall>span:nth-child(2){animation-name:dn}@keyframes up{from{transform:translateY(14cqw)}}@keyframes dn{from{transform:translateY(-14cqw)}}
+/* кейс */
+.bk{display:inline-flex;height:36px;padding:0 14px 0 10px;gap:6px;font-size:14px}.bk svg{width:16px;height:16px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px}.hd .h{font-size:32px;line-height:40px;letter-spacing:-.035em;color:var(--ink);font-weight:500}.hd span{color:var(--ink-3);font-size:14px}
+.cs section+section{margin-top:64px}.cs p b,.cs .lead b{font:inherit;color:var(--ink)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}.facts div,.bc,.vblk{background:var(--card);border-radius:16px;padding:16px}.facts dt{font-size:13px;line-height:18px;color:var(--ink-3)}.facts dd{margin:12px 0 0;color:var(--ink);font-size:15px;line-height:22px}
+.cs video{width:100%;height:auto;border-radius:20px;background:#dfe6f2}
+.ns{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 0;border-radius:16px;background:var(--card)}.num{padding:0 16px}.num+.num{border-left:1px dashed var(--line)}video+.ns,p+.ns{margin-top:8px}.big{font-size:22px;line-height:28px;letter-spacing:-.03em;color:var(--ink);font-weight:500}.num .d{margin-top:4px;font-size:14px;line-height:20px;text-wrap:balance}
+.cs h3{margin:36px 0 8px;font-size:17px;line-height:24px}.vh,.bc .k{color:var(--ink);font-size:14px;line-height:20px}
+.vrow{display:grid;grid-template-columns:52px 1fr 148px;gap:12px;align-items:center;margin-top:12px;font-size:14px;line-height:18px}.vbar{display:flex;gap:3px}.vbar span{height:40px;border-radius:10px;padding:0 12px;line-height:40px;white-space:nowrap;color:var(--ink);background:var(--edge)}.vbar .new{background:#a9c8f5;color:#0f1015}.vbar .gain{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}.vn{font-size:13px;color:var(--ink-3)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}.path{margin:12px 0 0;padding-left:18px;font-size:14px;line-height:20px}.path li+li{margin-top:8px}.path li::marker{color:var(--ink-3)}
+.sr{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;padding:12px 0}.sh{font-size:13px;line-height:18px;color:var(--ink-3);border-bottom:1px dashed var(--line)}.base{color:var(--ink);font-size:18px}.base b{font-size:18px}.sr em{font-style:normal}.sr .ar{display:block;width:auto;height:auto;background:none}
+.tip{position:relative;display:inline-block;vertical-align:-4px;margin-left:6px}.tip-b{width:24px;height:24px;padding:3px;border:0;background:none;color:var(--ink-3);cursor:pointer}.tip-b svg{width:18px;height:18px}.tip-t{position:absolute;z-index:3;left:-120px;bottom:32px;width:340px;padding:14px 16px;border-radius:14px;background:var(--cell);box-shadow:0 0 0 1px var(--line);font-size:13px;line-height:19px;font-weight:400;color:var(--ink-2);letter-spacing:0;visibility:hidden;opacity:0;transition:opacity .15s}.tip:hover .tip-t,.tip:focus-within .tip-t,.tip.open .tip-t{visibility:visible;opacity:1}
+.steps{padding:0;list-style:none}.steps li{padding:14px 0;border-bottom:1px dashed var(--line)}.steps li:first-child{padding-top:0}.steps li:last-child{border:0}.steps .t{color:var(--ink);font-weight:500}.steps .w{font-size:15px;line-height:22px}
+.gal{display:grid;gap:12px}.gal button,.ats button{display:block;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in}.gal img{width:100%;height:auto}
+.ats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ats button{aspect-ratio:3/2}.ats img{width:100%;height:100%;object-fit:cover}
+.skl{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;line-height:32px}.ti{display:flex;flex-wrap:wrap;gap:4px 14px}.ti .tl{display:inline-flex;align-items:center;gap:6px}.skl .tk1{padding:0!important;background:none!important}.skl .tl{display:flex;align-items:center;gap:8px;padding:0 12px 0 10px;border-radius:16px;background:var(--card);transition:background .12s}.cs .tl svg{width:16px;height:16px;stroke:none;fill:currentColor}.cs .tl[href*="claude"] svg{color:#d97757}.cs .tl[href*="storybook"] svg{color:#ff4785}.skl li{padding:0 12px;border-radius:16px;background:var(--card);color:var(--ink)}
+.nx{display:flex;align-items:center;gap:14px;padding:8px 16px 8px 8px;border-radius:18px;background:var(--card)}.nx img{width:112px;height:70px;object-fit:cover;border-radius:12px}.nx>svg{width:16px;height:16px}
+dialog{position:fixed;inset:0;margin:auto;width:min(1600px,96vw);max-width:none;max-height:94vh;padding:0;border:0;background:none;outline:0}dialog img{max-width:100%;max-height:94vh;margin:auto;border-radius:12px;cursor:zoom-out}dialog::backdrop{background:#000c}
+.cs .ci{display:block;width:100%;height:auto;border-radius:20px}.cs .gal,.cs .pipe,.cs .ai,.cs .jobs{margin-top:20px}.cs h2+.gal,.cs section>.gal:first-child,.cs section>.ai:first-child,.cs section>.jobs:first-child{margin-top:0}.cs .steps{margin-top:20px}.cs .gal+.steps{margin-top:32px}.cs .sch+p{margin-top:12px;font-size:14px;line-height:20px}.ns:not(:has(>:nth-child(3))){grid-template-columns:1fr 1fr}.cs h2+.steps{margin-top:0}.cs .steps+.gal{margin-top:12px}.cs .ai+.gal{margin-top:8px}.cs .sc{margin-top:12px}.cs .sc1{grid-template-columns:1fr}.cs .sc h3{margin:0}.cs .sc ul{grid-template-columns:.8fr 1.2fr}.cs .sc1 ul{grid-template-columns:1fr 1fr}.pw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pw{row-gap:0}.pw>div{display:grid;grid-row:span calc(var(--n) + 1);grid-template-rows:subgrid;min-width:0}.cs .pw h2{justify-self:start;margin-bottom:16px}.cs .pw .steps{display:grid;grid-row:span var(--n);grid-template-rows:subgrid;margin:0;border-radius:16px;background:var(--card)}.cs .pw .steps li{margin:0 16px;padding:12px 0}.pw .t{font-size:16px;line-height:22px}.cs .pw .w{margin-top:2px;font-size:14px;line-height:20px;text-wrap:pretty}.cs .pw+.gal{margin-top:12px}@media(max-width:1020px){.pw{grid-template-columns:1fr}.pw>div+div{margin-top:40px}}.cs{--gl:linear-gradient(145deg,#dfe3ec,#eceef3 45%,#d9dee9);--gl-e:#fff;--gl-o:#0f10150f}[data-theme=dark] .cs{--gl:linear-gradient(145deg,#34363d,#232429 45%,#303239);--gl-e:#ffffff1f;--gl-o:#ffffff0f}
+.cs .gal button,.cs .ats button{padding:6px;border-radius:18px;background:var(--gl);box-shadow:inset 0 0 0 1px var(--gl-o),inset 0 1px 0 1px var(--gl-e)}.cs .gal img{border-radius:12px}.cs .ats button{padding:4px;border-radius:14px}.cs .ats img{border-radius:10px}.cs .gal .old img{border-radius:6px}.cs .cap{margin-top:10px;font-size:13px;line-height:18px;color:var(--ink-3)}
+.quote{margin:16px 0 0;padding:16px;border-radius:16px;background:var(--card);color:var(--ink)}
+.cs .sch-d{filter:drop-shadow(0 0 1px #28305a40) drop-shadow(-6px 2px 7px #28305a2e)}.cs .sch{--paper:#fff;--soft:#f5f6f9;--line:#eaebf1;--ink:#0f1015;--accent:#5b64c9;stroke:none;fill:#000;display:block;width:100%;height:auto;margin-top:12px;border-radius:10px}
+.sr:not(.sh)+.sr{border-top:1px dashed var(--line)}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.job,.ai-c,.node{background:var(--card);border-radius:16px;padding:16px}.job b,.node b{display:block;color:var(--ink);font-weight:500;line-height:22px}.job p,.node p{margin-top:4px;font-size:14px;line-height:20px}.job:last-child:nth-child(odd){grid-column:1/-1}
+.ai{display:grid;grid-template-columns:1fr 1fr;gap:8px}.w4{grid-column:1/-1}.ai-k,.ai-d,.who{font-size:13px;line-height:18px;color:var(--ink-3)}.ai-big{font-size:22px;line-height:28px;letter-spacing:-.03em;color:var(--ink);font-weight:500}.ai-d{margin-top:4px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:minmax(4px,1fr);gap:3px;margin-top:14px}.heat i{border-radius:3px;background:var(--cell)}.heat .l1{background:color-mix(in srgb,var(--link) 28%,var(--cell))}.heat .l2{background:color-mix(in srgb,var(--link) 50%,var(--cell))}.heat .l3{background:color-mix(in srgb,var(--link) 75%,var(--cell))}.heat .l4{background:var(--link)}
+.strip{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;line-height:32px}.strip span{padding:0 12px;border-radius:16px;background:var(--card);color:var(--ink)}.strip .on{background:var(--ink);color:var(--bg)}
+.cycle{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr;align-items:stretch;margin-top:8px}.arr{align-self:center;text-align:center;color:var(--ink-3)}.node{padding:14px 12px}.node b{margin-top:8px;font-size:15px;line-height:20px}.node p{font-size:13px;line-height:18px}.hum{background:none;box-shadow:inset 0 0 0 1px var(--ink-3)}.loop{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin-top:12px;font-size:13px;line-height:18px;color:var(--ink-3)}
+@media(max-width:1020px){.cs .ns{grid-template-columns:1fr}.cs .ns{padding:0}.num{display:grid;grid-template-columns:136px 1fr;gap:8px;align-items:center;margin:0 16px;padding:14px 0}.num .d{margin:0;text-wrap:wrap}.num+.num{border-left:0;border-top:1px dashed var(--line)}}.big{white-space:nowrap}
+/* на узком экране сначала кейс, визитка после него */
+@media(max-width:800px){.cs .page{display:flex;flex-direction:column;align-items:stretch;gap:0}.cs aside{display:contents}.cs .top{padding-top:16px}.cs main{order:1;padding:24px 0 56px}.cs .vc{order:2;margin-bottom:8px}.cs .vc:last-child{margin-bottom:32px}.cs section+section{margin-top:52px}}
+@media(max-width:560px){.ba,.jobs,.cycle{grid-template-columns:1fr}.arr{rotate:90deg;line-height:28px}.heat{gap:2px}.facts dd{margin-top:6px}.vrow{grid-template-columns:52px 1fr}.vn{grid-column:2}.vn br{display:none}.vbar span{padding:0 8px;font-size:13px}.ats{grid-template-columns:1fr 1fr}.tip-t{left:auto;right:-60px;width:280px}.sr{grid-template-columns:.8fr .8fr 1.4fr}.base,.base b{font-size:15px}.hd .h{font-size:28px}}
+@media(hover:hover){.nx:hover b{opacity:.75}}
+</style></head><body class="cs"><div class="page">
+<aside><div class="top"><a href="data-platform-en.html" hreflang="en" lang="en" aria-label="English version">EN</a><button class="th" type="button" aria-label="Сменить тему"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div><div class="vc"><img class="ph" src="../assets/me/portrait.webp" alt="Дмитрий Алексеенко" width="960" height="1200">
+<div class="vt"><b class="nmh">Дмитрий Алексеенко</b><p>Ведущий дизайнер, Senior+</p>
+<div class="nums"><div><b>5 лет</b><span>в дизайне</span></div><div><b>5</b><span>продуктов</span></div><div><b>5+</b><span>команд</span></div></div>
+<ul class="fact"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg>Сейчас в <img src="../assets/logos/bank.png" alt="">Райффайзене</li></ul></div></div>
+<div class="vc"><div class="open"><span><i></i>Открыт к работе</span><span>Удалённо</span></div><div class="keys"><a class="key" href="mailto:dmalxux@gmail.com" aria-label="Почта"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><em aria-hidden="true">Почта</em></a><a class="key" href="https://www.behance.net/dmalxux" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6h4.500a3 3 0 0 1 0 6H3h5a3 3 0 0 1 0 6zM14 14h7a3.500 3.500 0 1 0-1 2.500M15 7h5"/></svg><em aria-hidden="true">Behance</em></a><a class="key" href="https://ru.pinterest.com/dmalxux/" aria-label="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 20 4-9M10.700 14c.440.950 1.300 1.500 2.300 1.500 2.100 0 3.500-1.700 3.500-4A4.500 4.500 0 0 0 7.500 11.500c0 .9.300 1.700.800 2.200"/></svg><em aria-hidden="true">Pinterest</em></a><a class="key" href="../cv/Dmitrii-Alekseenko-CV-RU.pdf" aria-label="Скачать CV" download><b class="kcv" aria-hidden="true">CV</b><em aria-hidden="true">Скачать CV</em></a></div><a class="go" href="https://t.me/dmalxux"><span class="rl"><span>Написать</span></span></a></div></aside>
+<main><section><a class="key bk" href="../index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>На главную</a>
+<div class="hd"><h1 class="h">Data Platform</h1><span>2026</span></div><p class="lead">Внутренний каталог данных банка, 1&nbsp;300 пользователей в месяц. Ищу, где пользователи теряют время, и считаю, сколько стоит решение: в продуктовых метриках и в деньгах.</p><dl class="facts">
       <div><dt>Роль</dt><dd>Продуктовый дизайнер, Design Ops</dd></div>
-      <div><dt>Формат</dt><dd>Продукт в штате</dd></div>
+      <div><dt>Формат</dt><dd>B2E, внутренний продукт банка</dd></div>
       <div><dt>Система</dt><dd>Каталог, lineage, качество данных</dd></div>
       <div><dt>Пользователи</dt><dd>Аналитики, продуктовые команды</dd></div>
-    </dl>
-  </section>
-
-  <section class="sec rv cov">
-    <img class="cover" src="../covers/data-platform.png" alt="Data Platform, интерфейс платформы данных">
-    <div class="nums hero-n">
-      <div class="num"><div class="big">5–22 млн ₽</div><div class="d">В год потенциал внедрённых решений по рыночной цене часа</div></div>
-      <div class="num"><div class="big">+33,7%</div><div class="d">Аудитория за 10 месяцев: с 970 до 1&nbsp;297 пользователей в месяц</div></div>
-      <div class="num"><div class="big">26%</div><div class="d">Поисков заканчиваются копированием имени в работу</div></div>
+    </dl></section>
+<section><video data-cover autoplay muted playsinline poster="../assets/covers/straight/data-platform.webp" src="../assets/covers/straight/data-platform.mp4" width="1600" height="1000" aria-label="Граф происхождения данных: раскрывается следующий уровень таблиц, затем подсвечивается путь одной колонки" ></video>
+    <div class="ns">
+      <div class="num"><div class="big">11–17 млн ₽</div><div class="d">В год, потенциал вкладки с примерами</div></div>
+      <div class="num"><div class="big">42,7%</div><div class="d">Открытий идут через предпросмотр</div></div>
+      <div class="num"><div class="big">26%</div><div class="d">Конверсия поиска в работу с данными</div></div>
+    </div></section>
+<section><div class="pw" style="--n:3"><div><h2>Проблема</h2><ol class="steps"><li><div class="t">Две задачи на одном экране</div><div class="w">Поиск и карточка объекта делили экран пополам. Человек переключался между объектами и терял фокус.</div></li><li><div class="t">Незнакомую таблицу не понять на месте</div><div class="w">Чтобы увидеть примеры строк, уходили в SQL-клиент и делали пробный запрос.</div></li><li><div class="t">Решения по ощущениям</div><div class="w">Метрик не было. Команда собирала голоса за новые функции, хотя болел текущий интерфейс.</div></li></ol></div><div><h2>Путь</h2><ol class="steps"><li><div class="t">Нашёл, где болит</div><div class="w">Аудит по эвристикам Нильсена и глубинные интервью.</div></li><li><div class="t">Разобрал движок</div><div class="w">Посмотрел, как собирается интерфейс и откуда растут нарушения.</div></li><li><div class="t">Дал команде, чем мерить</div><div class="w">Собрал карту метрик. Дальше каждое решение шло по цепочке: находка, гипотеза, решение, метрика.</div></li></ol></div></div></section>
+<section><h2>Решение: поиск</h2>
+    <p>На одном экране были склеены две задачи: найти объект и изучить его. Каждая новая функция ломала баланс между списком и карточкой.</p>
+    <div class="ba">
+      <div class="bc"><div class="k">Было</div><svg class="sch" viewBox="0 0 400 248" role="img" aria-label="Схема: фильтры, список результатов и карточка объекта делят один экран"><rect x="0" y="0" width="400" height="248" rx="16" fill="var(--paper)"/><rect x="16" y="14" width="150" height="20" rx="10" fill="var(--soft)"/><circle cx="27" cy="23.5" r="3.2" fill="none" stroke="#c9ccd8" stroke-width="1.5"/><path d="m29.6 26 2.4 2.4" stroke="#c9ccd8" stroke-width="1.5" stroke-linecap="round"/><rect x="38" y="22" width="54" height="4" rx="2" fill="#c9ccd8"/><circle cx="374" cy="24" r="10" fill="var(--line)"/><rect x="16" y="48" width="82" height="184" rx="12" fill="var(--soft)"/><rect x="26" y="60" width="40" height="5" rx="2.5" fill="#c9ccd8"/><rect x="26" y="78" width="28" height="4" rx="2" fill="#c9ccd8"/><rect x="26" y="89" width="8" height="8" rx="2.5" fill="var(--paper)" stroke="#c9ccd8"/><rect x="39" y="91" width="40" height="4" rx="2" fill="var(--line)"/><rect x="26" y="102" width="8" height="8" rx="2.5" fill="var(--paper)" stroke="#c9ccd8"/><rect x="39" y="104" width="30" height="4" rx="2" fill="var(--line)"/><rect x="26" y="128" width="28" height="4" rx="2" fill="#c9ccd8"/><rect x="26" y="139" width="8" height="8" rx="2.5" fill="var(--paper)" stroke="#c9ccd8"/><rect x="39" y="141" width="40" height="4" rx="2" fill="var(--line)"/><rect x="26" y="152" width="8" height="8" rx="2.5" fill="var(--paper)" stroke="#c9ccd8"/><rect x="39" y="154" width="30" height="4" rx="2" fill="var(--line)"/><rect x="26" y="178" width="28" height="4" rx="2" fill="#c9ccd8"/><rect x="26" y="189" width="8" height="8" rx="2.5" fill="var(--paper)" stroke="#c9ccd8"/><rect x="39" y="191" width="40" height="4" rx="2" fill="var(--line)"/><rect x="26" y="202" width="8" height="8" rx="2.5" fill="var(--paper)" stroke="#c9ccd8"/><rect x="39" y="204" width="30" height="4" rx="2" fill="var(--line)"/><rect x="94" y="126" width="16" height="28" rx="6" fill="var(--paper)" stroke="#c9ccd8"/><path d="m104 135-4 5 4 5" fill="none" stroke="#c9ccd8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="116" y="48" width="104" height="38" rx="10" fill="var(--paper)" stroke="var(--accent)"/><rect x="126" y="60" width="58" height="5" rx="2.5" fill="#c9ccd8"/><rect x="126" y="70" width="80" height="4" rx="2" fill="var(--line)"/><rect x="116" y="94" width="104" height="38" rx="10" fill="var(--paper)" stroke="var(--line)"/><rect x="126" y="106" width="58" height="5" rx="2.5" fill="#c9ccd8"/><rect x="126" y="116" width="80" height="4" rx="2" fill="var(--line)"/><rect x="116" y="140" width="104" height="38" rx="10" fill="var(--paper)" stroke="var(--line)"/><rect x="126" y="152" width="58" height="5" rx="2.5" fill="#c9ccd8"/><rect x="126" y="162" width="80" height="4" rx="2" fill="var(--line)"/><rect x="116" y="186" width="104" height="38" rx="10" fill="var(--paper)" stroke="var(--line)"/><rect x="126" y="198" width="58" height="5" rx="2.5" fill="#c9ccd8"/><rect x="126" y="208" width="80" height="4" rx="2" fill="var(--line)"/><rect x="226" y="132" width="3" height="20" rx="1.5" fill="#c9ccd8"/><rect x="236" y="48" width="148" height="184" rx="12" fill="var(--soft)"/><rect x="246" y="60" width="62" height="6" rx="3" fill="#c9ccd8"/><rect x="354" y="59" width="8" height="8" rx="2.5" fill="#c9ccd8"/><rect x="366" y="59" width="8" height="8" rx="2.5" fill="#c9ccd8"/><rect x="246" y="76" width="26" height="4" rx="2" fill="#c9ccd8"/><rect x="280" y="76" width="26" height="4" rx="2" fill="var(--line)"/><rect x="314" y="76" width="26" height="4" rx="2" fill="var(--line)"/><rect x="246" y="90" width="128" height="40" rx="8" fill="var(--paper)"/><rect x="256" y="100" width="40" height="4" rx="2" fill="#c9ccd8"/><rect x="256" y="110" width="104" height="4" rx="2" fill="var(--line)"/><rect x="256" y="118" width="72" height="4" rx="2" fill="var(--line)"/><rect x="246" y="136" width="128" height="40" rx="8" fill="var(--paper)"/><rect x="256" y="146" width="40" height="4" rx="2" fill="#c9ccd8"/><rect x="256" y="156" width="104" height="4" rx="2" fill="var(--line)"/><rect x="256" y="164" width="72" height="4" rx="2" fill="var(--line)"/><rect x="246" y="182" width="128" height="40" rx="8" fill="var(--paper)"/><rect x="256" y="192" width="40" height="4" rx="2" fill="#c9ccd8"/><rect x="256" y="202" width="104" height="4" rx="2" fill="var(--line)"/><rect x="256" y="210" width="72" height="4" rx="2" fill="var(--line)"/></svg><p>Фильтры, список и карточка делят экран. Панель фильтров прячется в язычок, а объект всё равно изучают в узкой полосе.</p></div>
+      <div class="bc"><div class="k">Стало</div><svg class="sch" viewBox="0 0 400 248" role="img" aria-label="Схема: список на всю ширину, предпросмотр объекта открывается шторкой поверх"><rect x="0" y="0" width="400" height="248" rx="16" fill="var(--paper)"/><rect x="16" y="14" width="150" height="20" rx="10" fill="var(--soft)"/><circle cx="27" cy="23.5" r="3.2" fill="none" stroke="#c9ccd8" stroke-width="1.5"/><path d="m29.6 26 2.4 2.4" stroke="#c9ccd8" stroke-width="1.5" stroke-linecap="round"/><rect x="38" y="22" width="54" height="4" rx="2" fill="#c9ccd8"/><circle cx="374" cy="24" r="10" fill="var(--line)"/><rect x="16" y="42" width="36" height="16" rx="8" fill="var(--soft)"/><rect x="24" y="48" width="20" height="4" rx="2" fill="#c9ccd8"/><rect x="58" y="42" width="36" height="16" rx="8" fill="var(--soft)"/><rect x="66" y="48" width="20" height="4" rx="2" fill="#c9ccd8"/><rect x="100" y="42" width="36" height="16" rx="8" fill="var(--soft)"/><rect x="108" y="48" width="20" height="4" rx="2" fill="#c9ccd8"/><rect x="142" y="42" width="36" height="16" rx="8" fill="var(--soft)"/><rect x="150" y="48" width="20" height="4" rx="2" fill="#c9ccd8"/><rect x="16" y="66" width="368" height="38" rx="10" fill="var(--paper)" stroke="var(--line)"/><rect x="26" y="76" width="18" height="18" rx="6" fill="var(--soft)"/><rect x="52" y="78" width="104" height="5" rx="2.5" fill="#c9ccd8"/><rect x="52" y="88" width="170" height="4" rx="2" fill="var(--line)"/><rect x="16" y="109" width="368" height="38" rx="10" fill="var(--paper)" stroke="var(--accent)"/><rect x="26" y="119" width="18" height="18" rx="6" fill="var(--soft)"/><rect x="52" y="121" width="104" height="5" rx="2.5" fill="#c9ccd8"/><rect x="52" y="131" width="170" height="4" rx="2" fill="var(--line)"/><rect x="16" y="152" width="368" height="38" rx="10" fill="var(--paper)" stroke="var(--line)"/><rect x="26" y="162" width="18" height="18" rx="6" fill="var(--soft)"/><rect x="52" y="164" width="104" height="5" rx="2.5" fill="#c9ccd8"/><rect x="52" y="174" width="170" height="4" rx="2" fill="var(--line)"/><rect x="16" y="195" width="368" height="38" rx="10" fill="var(--paper)" stroke="var(--line)"/><rect x="26" y="205" width="18" height="18" rx="6" fill="var(--soft)"/><rect x="52" y="207" width="104" height="5" rx="2.5" fill="#c9ccd8"/><rect x="52" y="217" width="170" height="4" rx="2" fill="var(--line)"/><g class="sch-d"><rect x="222" y="10" width="168" height="228" rx="14" fill="var(--paper)"/></g><rect x="238" y="28" width="92" height="7" rx="3.5" fill="#c9ccd8"/><path d="m366 27 8 8m0-8-8 8" stroke="#c9ccd8" stroke-width="1.6" stroke-linecap="round"/><rect x="238" y="44" width="136" height="4" rx="2" fill="var(--line)"/><rect x="238" y="52" width="96" height="4" rx="2" fill="var(--line)"/><rect x="238" y="68" width="44" height="16" rx="8" fill="var(--soft)"/><rect x="248" y="74" width="24" height="4" rx="2" fill="#c9ccd8"/><rect x="288" y="68" width="38" height="16" rx="8" fill="var(--soft)"/><rect x="297" y="74" width="20" height="4" rx="2" fill="var(--line)"/><rect x="238" y="98" width="36" height="4" rx="2" fill="#c9ccd8"/><rect x="292" y="98" width="70" height="4" rx="2" fill="var(--line)"/><rect x="238" y="120" width="36" height="4" rx="2" fill="#c9ccd8"/><rect x="292" y="120" width="54" height="4" rx="2" fill="var(--line)"/><rect x="238" y="142" width="36" height="4" rx="2" fill="#c9ccd8"/><rect x="292" y="142" width="78" height="4" rx="2" fill="var(--line)"/><rect x="238" y="164" width="36" height="4" rx="2" fill="#c9ccd8"/><rect x="292" y="164" width="46" height="4" rx="2" fill="var(--line)"/><rect x="238" y="186" width="36" height="4" rx="2" fill="#c9ccd8"/><rect x="292" y="186" width="66" height="4" rx="2" fill="var(--line)"/><rect x="238" y="208" width="36" height="4" rx="2" fill="#c9ccd8"/><rect x="292" y="208" width="58" height="4" rx="2" fill="var(--line)"/><path d="M186 126l4.2 15 3.4-5.8 6.4-2z" fill="var(--ink)" stroke="var(--paper)" stroke-width="1.6" stroke-linejoin="round"/></svg><p>Фильтры ушли в строку над списком, список занял всю ширину. Предпросмотр открывается по клику.</p></div>
     </div>
-  </section>
 
-  <section class="sec rv">
-    <h2>Как считаю ценность</h2>
-    <p>Продукт жил в слепой зоне: метрик не было, решения принимались по ощущениям. Провёл аудит по эвристикам Нильсена и интервью, разобрал движок, который рисует интерфейс, и собрал карту метрик. Дальше каждое решение вёл по одной цепочке: находка, гипотеза, решение, метрика.</p>
-  </section>
+    <h3>Находка</h3>
+    <p>На глубинных интервью увидел, что у пользователей маленькие экраны, а кнопку раскрытия карточки почти никто не нажимает. Люди не жаловались, они приспособились.</p>
 
-  <section class="sec rv">
-    <h2>Семплы данных в карточке</h2>
+    <h3>Решение</h3>
+    <p>Убрал разделённый экран. Клик по карточке в выдаче открывает предпросмотр, клик по синему названию ведёт на страницу объекта. Быстро просматривать объекты подряд по-прежнему можно: привычный путь сохранился. Изменение защитил перед командой.</p>
+
+    <h3>Что это дало</h3>
+    <p>42,7% открытий идут через предпросмотр. Поиск и карточка теперь развиваются отдельно, и новая структура выдержала несколько итераций новых функций.</p>
+    <div class="gal"><button type="button" aria-label="Открыть экран"><img width="3070" height="1872" src="../assets/data-platform/search.png" alt="Data Platform, поиск по каталогу данных" loading="lazy"></button></div></section>
+<section><h2>Решение: примеры данных в карточке</h2>
     <div class="vsch">
       <div class="vblk">
         <div class="vh">Одна проверка незнакомой таблицы</div>
-        <div class="vrow"><span class="vl">Было</span><div class="vbar"><span class="old" style="width:100%">7,5 мин</span></div><span class="vn">SQL-клиент и пробный запрос<br>5–10 мин по интервью</span></div>
-        <div class="vrow"><span class="vl">Стало</span><div class="vbar"><span class="new" style="width:20%">1,5</span><span class="gain" style="width:80%">−6 мин на проверке</span></div><span class="vn">вкладка с примерами строк<br>в карточке объекта</span></div>
+        <div class="vrow"><span class="vl">Было</span><div class="vbar"><span class="old" style="width:100%">7,5 мин</span></div><span class="vn">SQL-клиент и пробный запрос <br>5–10 мин по интервью</span></div>
+        <div class="vrow"><span class="vl">Стало</span><div class="vbar"><span class="new" style="width:20%">1,5</span><span class="gain" style="width:80%">−6 мин на проверке</span></div><span class="vn">вкладка с примерами строк <br>в карточке объекта</span></div>
       </div>
     </div>
 
@@ -371,7 +153,7 @@ main.col{padding-bottom:96px}
     <p>На интервью аналитики и инженеры рассказывали одно и то же: чтобы понять незнакомую таблицу, они уходили из каталога в SQL-клиент и делали пробный запрос.</p>
     <blockquote class="quote">«Если бы был пример — не нужно было бы делать SELECT в DBeaver. А то он ещё и лагает иногда.»</blockquote>
     <div class="ba">
-      <div class="bc"><div class="k">Потери времени 5–10 минут</div><ol class="path"><li>Найти объект и колонки в каталоге</li><li>Открыть DBeaver или Zeppelin</li><li>Выполнить SELECT и изучить значения</li></ol></div>
+      <div class="bc"><div class="k">Было</div><ol class="path"><li>Найти объект и колонки в каталоге</li><li>Открыть DBeaver или Zeppelin</li><li>Выполнить SELECT и изучить значения</li></ol></div>
       <div class="bc"><div class="k">Стало</div><ol class="path"><li>Открыть карточку объекта</li><li>Открыть вкладку с примерами строк и решить, подходят ли данные</li></ol></div>
     </div>
 
@@ -379,154 +161,50 @@ main.col{padding-bottom:96px}
     <p>Предложил добавить в карточку объекта отдельную вкладку с примерами строк: это другой срез данных, чем описание колонок. Человек видит реальные значения и решает, подходит ли источник, не переключаясь в другую систему. Команда внедрила.</p>
 
     <h3 class="hq">Сколько это стоит<span class="tip"><button class="tip-b" type="button" aria-label="Как считал" aria-describedby="tip-cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></button><span class="tip-t" role="tooltip" id="tip-cost">Часы × цена часа. Цена часа 1&nbsp;590–2&nbsp;338 ₽ для ролей, которые закрывают семплы: от аналитика данных до Data Engineer. Текущие рыночные медианы × 1,5 на налоги и взносы / 160 часов.</span></span></h3>
-    <div class="scen">
-      <div class="sr sh"><span>Проверок в день</span><span class="ah">Часов в месяц</span><span>В год</span></div>
-      <div class="sr"><div class="si"><b>1</b></div><span class="ar"><em>200</em></span><div class="so"><b>3,8–5,6 млн ₽</b></div></div>
-      <div class="sr base"><div class="si"><b>3</b></div><span class="ar"><em>600</em></span><div class="so"><b>11–17 млн ₽</b></div></div>
-      <div class="sr"><div class="si"><b>5</b></div><span class="ar"><em>1&nbsp;000</em></span><div class="so"><b>19–28 млн ₽</b></div></div>
-    </div>
-
-  </section>
-
-  <section class="sec rv">
-    <h2>Остальные решения шли по той же цепочке</h2>
-    <div class="board">
-      <div class="bnav" role="tablist" aria-label="Решения" aria-orientation="vertical">
-        <button class="bi" type="button" role="tab" id="t-prev" aria-controls="p-prev" aria-selected="true"><span class="bn">Предпросмотр в поиске</span><span class="bh">42,7%</span></button>
-        <button class="bi" type="button" role="tab" id="t-copy" aria-controls="p-copy" aria-selected="false"><span class="bn">Кнопка копирования</span><span class="bh">26%</span></button>
-        <button class="bi" type="button" role="tab" id="t-lin" aria-controls="p-lin" aria-selected="false"><span class="bn">Фильтры Lineage</span><span class="bh">83%</span></button>
-        <button class="bi" type="button" role="tab" id="t-cons" aria-controls="p-cons" aria-selected="false"><span class="bn">Потребители у шапки</span><span class="bh">0,1–0,4 млн ₽</span></button>
-        <button class="bi" type="button" role="tab" id="t-chan" aria-controls="p-chan" aria-selected="false"><span class="bn">Общий канал</span><span class="bh">цель −30%</span></button>
-      </div>
-      <div class="bdet">
-        <div class="bp on" role="tabpanel" id="p-prev" aria-labelledby="t-prev">
-          <div class="bt">Предпросмотр в поиске</div>
-          <div class="bm"><div><b>42,7%</b><span>через предпросмотр</span></div><div><b>31,4%</b><span>отсеивают без карточки</span></div><div><b>0,6–2,8 млн ₽</b><span>в год потенциал</span></div></div>
-          <dl class="bwd"><div><dt>Находка</dt><dd>Объект проверяли только заходом в карточку: список и карточка делили экран.</dd></div><div><dt>Гипотеза</dt><dd>Если сведения для выбора видны прямо в выдаче, неподходящее будут отсеивать без карточки.</dd></div><div><dt>Решение</dt><dd>Развёл предпросмотр и карточку: предпросмотр в шторке по клику, карточка отдельно.</dd></div><div><dt>Метрика</dt><dd>Доля открытий через предпросмотр и уходы к другому объекту. По ним видно, что выбор переехал в выдачу.</dd></div></dl>
-        </div>
-        <div class="bp" role="tabpanel" id="p-copy" aria-labelledby="t-copy" aria-hidden="true" inert>
-          <div class="bt">Кнопка копирования</div>
-          <div class="bm"><div><b>26%</b><span>поисков с копированием</span></div><div><b>568</b><span>копируют имя в месяц</span></div><div><b>1 мин 5 с</b><span>медиана до копирования</span></div></div>
-          <dl class="bwd"><div><dt>Находка</dt><dd>Имя таблицы выделяли мышью. Каталог не видел, чем закончился поиск.</dd></div><div><dt>Гипотеза</dt><dd>Копирование имени и есть момент, когда источник найден. Если дать для него кнопку, у поиска появится измеримый результат.</dd></div><div><dt>Решение</dt><dd>Кнопки копирования имени объекта и колонки, каждое копирование видно в аналитике.</dd></div><div><dt>Метрика</dt><dd>Конверсия поиска в копирование за час и медиана времени до копирования. Это точка отсчёта, от которой можно мерить следующие релизы поиска.</dd></div></dl>
-        </div>
-        <div class="bp" role="tabpanel" id="p-lin" aria-labelledby="t-lin" aria-hidden="true" inert>
-          <div class="bt">Фильтры Lineage</div>
-          <div class="bm"><div><b>83%</b><span>попаданий, вариант 1</span></div><div><b>79%</b><span>попаданий, вариант 2</span></div><div><b>0,2–1,0 млн ₽</b><span>в год потенциал</span></div></div>
-          <dl class="bwd"><div><dt>Находка</dt><dd>Просили фильтры, которые уже были. На графе 133 объекта вместо трёх нужных.</dd></div><div><dt>Гипотеза</dt><dd>Фильтры уже есть, их просто не замечают. Значит, чинить надо заметность.</dd></div><div><dt>Решение</dt><dd>До разработки проверил два варианта тестом кликов: 83% и 79%, явного победителя нет. Внедрили фильтры с подсветкой связей.</dd></div><div><dt>Метрика</dt><dd>Применения фильтра и число людей, которые им пользуются. Если применения растут, а людей не прибавляется, фильтр по-прежнему не находят.</dd></div></dl>
-        </div>
-        <div class="bp" role="tabpanel" id="p-cons" aria-labelledby="t-cons" aria-hidden="true" inert>
-          <div class="bt">Потребители у шапки</div>
-          <div class="bm"><div><b>0,1–0,4 млн ₽</b><span>в год потенциал</span></div><div><b>внедрено</b><span>после инцидента</span></div></div>
-          <dl class="bwd"><div><dt>Находка</dt><dd>Ссылку на потребителей искали внизу карточки. При изменении данных владелец не нашёл, кого предупредить.</dd></div><div><dt>Гипотеза</dt><dd>Если потребители видны у шапки, владелец предупредит всех до изменения данных.</dd></div><div><dt>Решение</dt><dd>Поднял потребителей к шапке. Сначала задачу отложили из-за бэкенда, внедрили после разбора инцидента.</dd></div><div><dt>Метрика</dt><dd>Доля изменений с проверкой потребителей. Клики по блоку тут ничего не скажут: важен предотвращённый риск.</dd></div></dl>
-        </div>
-        <div class="bp" role="tabpanel" id="p-chan" aria-labelledby="t-chan" aria-hidden="true" inert>
-          <div class="bt">Общий канал</div>
-          <div class="bm"><div><b>−30%</b><span>вопросов в личку, цель</span></div><div><b>50%</b><span>вопросов в канале, цель</span></div><div><b>1 день</b><span>до ответа, цель</span></div></div>
-          <dl class="bwd"><div><dt>Находка</dt><dd>Одни и те же вопросы уходили владельцам в личку, а их канал пустовал.</dd></div><div><dt>Гипотеза</dt><dd>Если общий канал стоит выше личных контактов, вопрос задают там, и ответ видят другие.</dd></div><div><dt>Решение</dt><dd>Поднял общий канал выше личных контактов в карточке объекта.</dd></div><div><dt>Метрика</dt><dd>Повторные обращения к владельцам: если ответы копятся в канале, одинаковых вопросов в личку становится меньше. Замера пока не было, цифры выше задают цели для пилота.</dd></div></dl>
-        </div>
-      </div>
-    </div>
-    <div class="plate">
-      <img src="../assets/data-platform/search.png" alt="Data Platform, поиск по каталогу данных" loading="lazy">
-      <img src="../assets/data-platform/prof.png" alt="Data Platform, профилирование таблицы" loading="lazy">
-      <img src="../assets/data-platform/lineage.png" alt="Data Platform, lineage, происхождение данных" loading="lazy">
-      <img src="../assets/data-platform/dqs.png" alt="Data Platform, проверки качества данных" loading="lazy">
-    </div>
-  </section>
-
-    <section class="sec rv">
-    <h2>Архитектура интерфейса</h2>
-    <p>Интерфейс каталога собирает движок ViewRule: экран описывается правилами в JSON. Разобрал, как он устроен, и увидел, откуда растут нарушения эвристик: правила лежат плоским списком, и у каждого типа свои заголовки и права. Набросал, как это можно перестроить.</p>
-  </section>
-
-  <section class="sec rv">
-    <h2>Design Ops</h2>
+    <div class="rs sc sc1"><div class="rg"><h3>3 проверки в день</h3><ul><li><b>600</b><p>часов в месяц</p></li><li><b>11–17 млн ₽</b><p>в год</p></li></ul></div></div></section>
+<section><h2>Экраны продукта</h2>
+    <div class="gal"><button type="button" aria-label="Открыть экран"><img width="3070" height="1872" src="../assets/data-platform/prof.png" alt="Data Platform, профилирование таблицы" loading="lazy"></button><button type="button" aria-label="Открыть экран"><img width="3070" height="1872" src="../assets/data-platform/lineage.png" alt="Data Platform, lineage, происхождение данных" loading="lazy"></button><button type="button" aria-label="Открыть экран"><img width="3070" height="1872" src="../assets/data-platform/dqs.png" alt="Data Platform, проверки качества данных" loading="lazy"></button></div></section>
+<section><h2>Архитектура интерфейса</h2>
+    <p>Интерфейс каталога собирает движок ViewRule: экран описывается правилами в JSON. Разобрал, как он устроен, и увидел, откуда растут нарушения эвристик: правила лежат плоским списком, а право на правку есть только у одного типа. Набросал, как это можно перестроить.</p><style>.cs .vr{display:block;width:100%;height:auto;margin-top:16px;fill:none;stroke:none;overflow:visible}.vr path{stroke:var(--ink-3);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.vr .da{stroke-dasharray:4 5}.vr .n,.vr .b{fill:var(--cell)}.vr .on{fill:#5b64c9}.vr .ac{stroke:#7b84e6;stroke-width:2}.vr text{fill:var(--ink);font-size:13px;font-weight:500;text-anchor:middle;dominant-baseline:central}.vr .on+text{fill:#fff}.cs .vr+p{margin-top:16px;font-size:14px;line-height:20px}@media(max-width:1080px){.cs .ba:has(.vr){grid-template-columns:1fr}.cs .vr{max-width:360px;margin-inline:auto}}</style><div class="ba"><div class="bc"><div class="k">Сейчас</div><svg class="vr" viewBox="0 0 320 256" role="img" aria-label="ViewRule. Сейчас: Editrule есть только у Static. У Group, Table и JSON его нет."><path d="M160 32v14M44 46h232M34 72V56q0-10 10-10M118 46v26M202 46v26M276 46q10 0 10 10v16"/><path class="da" d="M50 104v24M102 104v24"/><rect class="n" x="100" y="0" width="120" height="32" rx="10"/><text x="160" y="16">TabViewRule</text><rect class="n" x="0" y="72" width="68" height="32" rx="10"/><text x="34" y="88">Group</text><rect class="n" x="84" y="72" width="68" height="32" rx="10"/><text x="118" y="88">Table</text><rect class="n" x="168" y="72" width="68" height="32" rx="10"/><text x="202" y="88">JSON</text><rect class="n" x="252" y="72" width="68" height="32" rx="10"/><text x="286" y="88">Static</text><rect class="n" x="42" y="128" width="68" height="32" rx="10"/><text x="76" y="144">Field</text><rect class="b" x="0" y="194" width="320" height="28" rx="8"/><text x="160" y="208">Title, Hint</text><rect class="on" x="252" y="228" width="68" height="28" rx="8"/><text x="286" y="242">Editrule</text></svg><p>Editrule есть только у Static. У Group, Table и JSON его нет.</p></div><div class="bc"><div class="k">Предложение</div><svg class="vr" viewBox="0 0 320 256" role="img" aria-label="ViewRule. Предложение: Editrule общий для всех. Group собирает внутри себя JSON и Static."><path d="M160 32v14M44 46h232M34 72V56q0-10 10-10M118 46v26M202 46v26M276 46q10 0 10 10v16"/><path class="da" d="M50 104v24M102 104v24"/><path class="ac" d="M20 104v60q0 10 10 10h246q10 0 10-10v-60M202 104v70"/><rect class="n" x="100" y="0" width="120" height="32" rx="10"/><text x="160" y="16">TabViewRule</text><rect class="n" x="0" y="72" width="68" height="32" rx="10"/><text x="34" y="88">Group</text><rect class="n" x="84" y="72" width="68" height="32" rx="10"/><text x="118" y="88">Table</text><rect class="n" x="168" y="72" width="68" height="32" rx="10"/><text x="202" y="88">JSON</text><rect class="n" x="252" y="72" width="68" height="32" rx="10"/><text x="286" y="88">Static</text><rect class="n" x="42" y="128" width="68" height="32" rx="10"/><text x="76" y="144">Field</text><rect class="b" x="0" y="194" width="320" height="28" rx="8"/><text x="160" y="208">Title, Hint</text><rect class="on" x="0" y="228" width="320" height="28" rx="8"/><text x="160" y="242">Editrule</text></svg><p>Editrule общий для всех. Group собирает внутри себя JSON и Static.</p></div></div></section>
+<section><h2>Design Ops</h2>
     <p>Курировал встройку продуктов в платформу: команды приходят со своими сервисами и собирают их в общем интерфейсе.</p>
-    <div class="plate">
-      <img src="../assets/data-platform/guide-book-2.webp" alt="Главная Guide Book, гайда по встройке сервисов в платформу: процессы, шаблоны страниц, примеры и паттерны, UX-зрелость, агенты и скиллы, материалы" loading="lazy">
-    </div>
+    <div class="gal"><button type="button" aria-label="Открыть экран"><img width="1920" height="1102" src="../assets/data-platform/guide-book-2.webp" alt="Главная Guide Book, гайда по встройке сервисов в платформу: процессы, шаблоны страниц, примеры и паттерны, UX-зрелость, агенты и скиллы, материалы" loading="lazy"></button></div>
     <ol class="steps">
-      <li><span class="n">01</span><div><div class="t">Гайды и чек-листы</div><div class="w">Правила встройки, по которым команда проверяет себя до ревью.</div></div></li>
-      <li><span class="n">02</span><div><div class="t">Аудиты интерфейса</div><div class="w">Разбор экранов команд по гайдам и эвристикам.</div></div></li>
-      <li><span class="n">03</span><div><div class="t">Планы доработок</div><div class="w">По итогам аудита у каждой команды свой список правок.</div></div></li>
-      <li><span class="n">04</span><div><div class="t">Поддержка команд</div><div class="w">Консультации по ходу работы, а не только на приёмке.</div></div></li>
-    </ol>
-  </section>
-
-  <section class="sec rv">
-    <h2>Артефакты</h2>
-    <div class="arts">
-      <button type="button"><img src="assets/data-platform/артефакты/01-artefakt.webp" alt="Артефакт 1" loading="lazy"></button>
-      <button type="button"><img src="assets/data-platform/артефакты/02-artefakt.webp" alt="Артефакт 2" loading="lazy"></button>
-      <button type="button"><img src="assets/data-platform/артефакты/03-artefakt.webp" alt="Артефакт 3" loading="lazy"></button>
-      <button type="button"><img src="assets/data-platform/артефакты/04-artefakt.webp" alt="Артефакт 4" loading="lazy"></button>
-      <button type="button"><img src="assets/data-platform/артефакты/05-artefakt.webp" alt="Артефакт 5" loading="lazy"></button>
-      <button type="button"><img src="assets/data-platform/артефакты/06-artefakt.webp" alt="Артефакт 6" loading="lazy"></button>
-      <button type="button"><img src="assets/data-platform/артефакты/07-artefakt.webp" alt="Артефакт 7" loading="lazy"></button>
-      <button type="button"><img src="assets/data-platform/артефакты/08-artefakt.webp" alt="Артефакт 8" loading="lazy"></button>
-    </div>
-  </section>
-
-  <section class="sec rv">
-    <h2>Опросы и интервью</h2>
-    <div class="nums n4">
-      <div class="num"><div class="big">4,7</div><div class="d">CSAT после редизайна, около 170 респондентов. До этого метрик у продукта не было</div></div>
-      <div class="num"><div class="big">79%</div><div class="d">Оценок 4–5 за лёгкость поиска нужных данных: 145 из 183 ответивших</div></div>
-      <div class="num"><div class="big">5 → 0</div><div class="d">Недовольных пользователей: на повторных интервью со своей задачей справлялись все</div></div>
-      <div class="num"><div class="big">5+</div><div class="d">Команд работают по Design Guide. DQS встроился в каталог без переделки интерфейса</div></div>
-    </div>
-  </section>
-
-  <a class="next rv" href="crm-platform.html">
-    <div class="txt">
-      <div class="k">Следующий кейс</div>
-      <div class="t">CRM Platform</div>
-      <div class="d">Карточка клиента на сотни открытий за смену</div>
-      <div class="go">Смотреть кейс <i>→</i></div>
-    </div>
-    <div class="pv"><img onerror="this.parentNode.remove()" src="../covers/crm-platform.png" alt="" loading="lazy"></div>
-  </a>
-</main>
-
-<a class="cv-float" href="../cv/Dmitrii-Alekseenko-CV-RU.pdf" download aria-label="Скачать CV, PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CV</a>
-
-
-<dialog class="lb" id="lb" tabindex="-1" aria-label="Просмотр экрана">
-  <img alt="">
-  <button class="lb-btn lb-prev" type="button" aria-label="Предыдущий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <button class="lb-btn lb-next" type="button" aria-label="Следующий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button class="lb-btn lb-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <span class="lb-n"></span>
-</dialog>
-
-<script>
-const rv=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rv.unobserve(e.target);} }),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
-// высота правой панели = самая высокая из панелей при текущей ширине: без прокрутки и без прыжков
-const bdet=document.querySelector('.bdet');
-const fitBoard=()=>{ if(!bdet) return; bdet.style.height=''; const h=Math.max(...[...bdet.querySelectorAll('.bp')].map(p=>p.scrollHeight)); if(h>0) bdet.style.height=h+'px'; };
-fitBoard(); addEventListener('load',fitBoard); document.fonts&&document.fonts.ready.then(fitBoard); if(bdet&&'ResizeObserver' in window){ let lastW=0; new ResizeObserver(es=>{ const w=Math.round(es[0].contentRect.width); if(w!==lastW){ lastW=w; requestAnimationFrame(fitBoard); } }).observe(bdet); } else addEventListener('resize',fitBoard);
-// табло решений: клик и стрелки переключают панель, высота панели не меняется
-const bis=[...document.querySelectorAll('.bi')];
-const pick=(t,scroll)=>{ bis.forEach(x=>{ const on=x===t, p=document.getElementById(x.getAttribute('aria-controls')); x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; p.classList.toggle('on',on); p.toggleAttribute('inert',!on); p.setAttribute('aria-hidden',!on); });
-  if(scroll&&matchMedia('(max-width:860px)').matches){ const d=document.querySelector('.bdet'), r=d.getBoundingClientRect(); if(r.top>innerHeight*.6) d.scrollIntoView({behavior:'smooth',block:'nearest'}); } };
-bis.forEach((t,k)=>{ t.tabIndex=k?-1:0; t.addEventListener('click',()=>pick(t,true)); t.addEventListener('keydown',e=>{ const d=/Arrow(Down|Right)/.test(e.key)?1:/Arrow(Up|Left)/.test(e.key)?-1:0; if(d){ e.preventDefault(); const n=bis[(k+d+bis.length)%bis.length]; pick(n); n.focus(); } }); });
-// просмотрщик: две группы (экраны с обложкой, артефакты), листаются внутри группы
-const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbN=lb.querySelector('.lb-n');
-const groups=[[...document.querySelectorAll('.cover,.plate img')],[...document.querySelectorAll('.arts img')]];
-let cur=[],i=0;
-const show=()=>{ const img=cur[i]; lbImg.src=img.src; lbImg.alt=img.alt; lbN.textContent=(i+1)+' / '+cur.length; };
-const go=d=>{ i=(i+d+cur.length)%cur.length; show(); };
-const open=(g,k)=>{ cur=g; i=k; lb.classList.toggle('one',g.length<2); show(); lb.showModal(); lb.focus(); };
-groups.forEach(g=>g.forEach((img,k)=>(img.closest('button')||img).addEventListener('click',()=>open(g,k))));
-lb.querySelector('.lb-prev').addEventListener('click',()=>go(-1));
-lb.querySelector('.lb-next').addEventListener('click',()=>go(1));
-lb.querySelector('.lb-x').addEventListener('click',()=>lb.close());
-lbImg.addEventListener('click',()=>go(1));
-// клик мимо картинки закрывает
-lb.addEventListener('click',e=>{ if(e.target===lb) lb.close(); });
-lb.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){e.preventDefault();go(-1);} if(e.key==='ArrowRight'){e.preventDefault();go(1);} });
-</script>
-<script src="../assets/smooth-scroll.js" defer></script>
-</body>
-</html>
+      <li><div><div class="t">Гайды и чек-листы</div><div class="w">Правила встройки, по которым команда проверяет себя до ревью.</div></div></li>
+      <li><div><div class="t">Аудиты интерфейса</div><div class="w">Разбор экранов команд по гайдам и эвристикам.</div></div></li>
+      <li><div><div class="t">Планы доработок</div><div class="w">По итогам аудита у каждой команды свой список правок.</div></div></li>
+      <li><div><div class="t">Поддержка команд</div><div class="w">Консультации по ходу работы, а не только на приёмке.</div></div></li>
+    </ol></section>
+<section><h2>Результат</h2>
+    <div class="ns">
+      <div class="num"><div class="big">4,7</div><div class="d">CSAT после редизайна, около 170 респондентов</div></div>
+      <div class="num"><div class="big">79%</div><div class="d">Оценок 4–5 за лёгкость поиска нужных данных</div></div>
+      <div class="num"><div class="big">5+</div><div class="d">Команд работают по Design Guide</div></div>
+    </div></section>
+<section><h2>Артефакты</h2>
+    <div class="ats">
+      <button type="button" aria-label="Открыть экран"><img src="../cases/assets/data-platform/артефакты/01-artefakt.webp" alt="Артефакт 1" loading="lazy"></button>
+      <button type="button" aria-label="Открыть экран"><img src="../cases/assets/data-platform/артефакты/02-artefakt.webp" alt="Артефакт 2" loading="lazy"></button>
+      <button type="button" aria-label="Открыть экран"><img src="../cases/assets/data-platform/артефакты/03-artefakt.webp" alt="Артефакт 3" loading="lazy"></button>
+      <button type="button" aria-label="Открыть экран"><img src="../cases/assets/data-platform/артефакты/04-artefakt.webp" alt="Артефакт 4" loading="lazy"></button>
+      <button type="button" aria-label="Открыть экран"><img src="../cases/assets/data-platform/артефакты/05-artefakt.webp" alt="Артефакт 5" loading="lazy"></button>
+      <button type="button" aria-label="Открыть экран"><img src="../cases/assets/data-platform/артефакты/06-artefakt.webp" alt="Артефакт 6" loading="lazy"></button>
+      <button type="button" aria-label="Открыть экран"><img src="../cases/assets/data-platform/артефакты/07-artefakt.webp" alt="Артефакт 7" loading="lazy"></button>
+      <button type="button" aria-label="Открыть экран"><img src="../cases/assets/data-platform/артефакты/08-artefakt.webp" alt="Артефакт 8" loading="lazy"></button>
+    </div></section>
+<section><h2>Навыки и инструменты</h2>
+    <ul class="skl"><li class="tk1"><a class="tl" href="https://www.figma.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F24E1E" d="M12 0H8a4 4 0 0 0 0 8h4z"/><path fill="#FF7262" d="M12 0h4a4 4 0 0 1 0 8h-4z"/><path fill="#A259FF" d="M12 8H8a4 4 0 0 0 0 8h4z"/><circle cx="16" cy="12" r="4" fill="#1ABCFE"/><path fill="#0ACF83" d="M8 16h4v4a4 4 0 1 1-4-4z"/></svg>Figma</a></li><li>UX-исследования</li><li>Глубинные интервью</li><li>Эвристики Нильсена</li><li>Продуктовая аналитика</li><li>Тест кликов</li><li>CSAT</li><li>Design Ops</li></ul></section>
+<section><h2>Следующий кейс</h2><a class="nx" href="crm-platform.html"><img src="../assets/covers/straight/crm-platform.webp" alt=""><span class="nm"><b>CRM Platform</b><span>Карточка клиента на сотни открытий за смену</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></section>
+</main></div>
+<dialog aria-label="Просмотр экрана"><img alt=""></dialog>
+<script>(()=>{const d=document.querySelector('dialog'),m=d.querySelector('img');let g=[],i=0;const show=()=>{m.src=g[i].src;m.alt=g[i].alt};
+document.querySelectorAll('.gal,.ats').forEach(b=>{const l=[...b.querySelectorAll('img')];l.forEach((x,k)=>x.closest('button').addEventListener('click',()=>{g=l;i=k;show();d.showModal()}))});
+let key=false;document.addEventListener('keydown',e=>{if(!d.open)key=true},true);document.addEventListener('pointerdown',()=>{key=false},true);d.addEventListener('close',()=>{if(!key)document.activeElement.blur()});d.addEventListener('click',()=>d.close());d.addEventListener('keydown',e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){e.preventDefault();i=(i+s+g.length)%g.length;show()}});
+document.addEventListener('click',e=>{const b=e.target.closest('.tip-b');document.querySelectorAll('.tip.open').forEach(t=>{if(!b||t!==b.closest('.tip'))t.classList.remove('open')});if(b&&!matchMedia('(hover:hover)').matches)b.closest('.tip').classList.toggle('open')});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()})})()</script>
+<script>(()=>{const q=s=>[...document.querySelectorAll(s)],K='monoPos',R=document.querySelector('.rail')||document.createElement('i');
+document.querySelector('.top a').addEventListener('click',()=>{const S=q('main section');let i=S.findLastIndex(e=>e.getBoundingClientRect().top<=60);try{sessionStorage[K]=JSON.stringify({i,y:i<0?scrollY:S[i].getBoundingClientRect().top,x:R.scrollLeft,o:q('details').map(d=>d.open)})}catch{}});
+try{const p=JSON.parse(sessionStorage[K]||'null');sessionStorage.removeItem(K);if(p){history.scrollRestoration='manual';q('details').forEach((d,n)=>d.open=p.o[n]);R.scrollTo({left:p.x,behavior:'instant'});scrollTo({top:p.i<0?p.y:q('main section')[p.i].getBoundingClientRect().top+scrollY-p.y,behavior:'instant'});addEventListener('load',()=>history.scrollRestoration='auto',{once:true})}}catch{}})()</script>
+<script>document.querySelector('.th').onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark';try{localStorage.mono=d.theme}catch{}}</script>
+<i id="end"></i>
+</body></html>
