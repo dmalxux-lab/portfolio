@@ -216,4 +216,39 @@ const change=()=>{flip.call(b);const o=new ResizeObserver(()=>{o.disconnect();fo
 b.onclick=async()=>{if(busy||b.inert)return;busy=true;const next=root.dataset.theme==='dark'?'light':'dark';let ok=false;try{ok=(await load()).sweep(b,next,change)}catch{}busy=false;if(!ok)return flip.call(b);
 // их код держит кнопку ещё секунду после того, как волна ушла с экрана: отпускаем сразу
 new MutationObserver((_,o)=>{if(!root.hasAttribute('data-sweep')){o.disconnect();b.inert=false}}).observe(root,{attributeFilter:['data-sweep']})};
+})()</script><script>(()=>{
+const a=document.querySelector('.top a[hreflang]'),root=document.documentElement;
+if(!a||!/^http/.test(location.protocol)||root.classList.contains('env')||root.classList.contains('mv')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const load=()=>import(new URL('../assets/talk/theme-wave.js',document.baseURI)),docs={},key=u=>new URL(u,location.href).href.split(/[?#]/)[0];
+const get=u=>docs[u=key(u)]??=fetch(u).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html')).catch(e=>{delete docs[u];throw e});
+const warm=()=>Promise.all([load(),get(location.href),get(a.href)]).catch(()=>{});
+for(const e of ['pointerenter','focus'])a.addEventListener(e,warm);
+(window.requestIdleCallback||setTimeout)(warm);
+let here=location.pathname,busy=false;
+// что поменять: сначала собираем всё, страницу трогаем только если сошлось целиком
+const plan=(from,to)=>{const ops=[],pre=[];
+const walk=(x,y,z)=>{if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName||!z||z.nodeName!==x.nodeName)throw 0;
+if(x.nodeType===3){if(x.data!==y.data)ops.push(()=>z.data=y.data);return}
+if(x.nodeType!==1||x.nodeName==='SCRIPT'||x.nodeName==='STYLE')return;
+for(const n of new Set([...x.getAttributeNames(),...y.getAttributeNames()])){const v=y.getAttribute(n);if(x.getAttribute(n)===v)continue;
+if(v!==null&&(n==='poster'||n==='src'&&x.nodeName==='IMG'))pre.push(v);
+ops.push(()=>{const on=n==='src'&&z.nodeName==='VIDEO'&&!z.paused;v===null?z.removeAttribute(n):z.setAttribute(n,v);if(on)z.play().catch(()=>{})})}
+kids(x,y,z)};
+const kids=(x,y,z)=>{let A=[...x.childNodes],B=[...y.childNodes];
+if(A.length===1&&A[0].nodeName==='TEMPLATE'&&z.shadowRoot){kids(A[0].content,B[0].content,z.shadowRoot);return}
+const C=[...z.childNodes].filter(c=>!c.dataset||!('glassSkip'in c.dataset));if(A.length!==B.length||A.length!==C.length)throw 0;A.forEach((c,i)=>walk(c,B[i],C[i]))};
+kids(from.body,to.body,document.body);return{ops,pre}};
+const turn=(to,ops,url)=>{const S=[...document.querySelectorAll('main section')],i=S.findLastIndex(e=>e.getBoundingClientRect().top<=60),y=i<0?0:S[i].getBoundingClientRect().top;
+ops.forEach(f=>f());root.lang=to.documentElement.lang;document.title=to.title;
+for(const q of ['meta[name=description]','link[hreflang]']){const o=document.head.querySelector(q),n=to.head.querySelector(q);if(o&&n)o.replaceWith(document.importNode(n))}
+if(i>=0)scrollTo({top:S[i].getBoundingClientRect().top+scrollY-y,behavior:'instant'});
+history.pushState(null,'',url);here=location.pathname};
+a.addEventListener('click',async e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(busy||root.hasAttribute('data-sweep'))return;busy=true;const url=a.href;
+try{const[m,from,to]=await Promise.race([Promise.all([load(),get(location.href),get(url)]),new Promise((_,n)=>setTimeout(n,1500))]),{ops,pre}=plan(from,to);
+const ready=Promise.race([Promise.allSettled(pre.map(u=>{const i=new Image;i.src=u;return i.decode()})),new Promise(r=>setTimeout(r,1200))]);
+try{sessionStorage.removeItem('monoPos')}catch{}
+// прошлая волна ещё не отпустила или играть нечем: меняем на месте без эффекта
+if(!m.warp(a,ready,()=>turn(to,ops,url))){await ready;turn(to,ops,url);busy=false;warm();return}
+new MutationObserver((_,o)=>{if(!root.hasAttribute('data-sweep')){o.disconnect();a.inert=false;busy=false;warm()}}).observe(root,{attributeFilter:['data-sweep']})}catch{busy=false;location.href=url}});
+addEventListener('popstate',()=>{if(location.pathname!==here)location.reload()});
 })()</script><!--/волна--></body></html>
