@@ -156,4 +156,15 @@ const ask=()=>{tick||=requestAnimationFrame(pick)};addEventListener('scroll',ask
 <script>(()=>{const k=document.querySelector('.sk');if(!k||matchMedia('(prefers-reduced-motion:reduce)').matches)return;k.querySelectorAll('li').forEach((l,i)=>l.style.setProperty('--n',i));k.classList.add('z');new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();k.classList.remove('z');k.classList.add('run');setTimeout(()=>k.classList.remove('run'),1400)}},{threshold:.4}).observe(k)})()</script>
 <script>document.querySelector('.th').onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark';try{localStorage.mono=d.theme}catch{}}</script>
 <i id="end"></i>
-</body></html>
+<!--волна--><script>(()=>{
+const b=document.querySelector('.th'),flip=b.onclick,root=document.documentElement;let m,busy=false;
+const load=()=>m??=import(new URL('assets/talk/theme-wave.js',document.baseURI));
+for(const e of ['pointerenter','focus'])b.addEventListener(e,()=>load().catch(()=>{}),{once:true});
+(window.requestIdleCallback||setTimeout)(()=>load().catch(()=>{}));
+// новая страница должна быть готова сразу: плавные цвета доводим до конца
+const change=()=>{flip.call(b);const o=new ResizeObserver(()=>{o.disconnect();for(const a of document.getAnimations())if(a instanceof CSSTransition)a.finish()});o.observe(root)};
+// пока идёт волна, кнопка занята
+b.onclick=async()=>{if(busy||b.inert)return;busy=true;const next=root.dataset.theme==='dark'?'light':'dark';let ok=false;try{ok=(await load()).sweep(b,next,change)}catch{}busy=false;if(!ok)return flip.call(b);
+// их код держит кнопку ещё секунду после того, как волна ушла с экрана: отпускаем сразу
+new MutationObserver((_,o)=>{if(!root.hasAttribute('data-sweep')){o.disconnect();b.inert=false}}).observe(root,{attributeFilter:['data-sweep']})};
+})()</script><!--/волна--></body></html>

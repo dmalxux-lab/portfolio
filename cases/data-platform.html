@@ -206,4 +206,15 @@ document.querySelector('.top a').addEventListener('click',()=>{const S=q('main s
 try{const p=JSON.parse(sessionStorage[K]||'null');sessionStorage.removeItem(K);if(p){history.scrollRestoration='manual';q('details').forEach((d,n)=>d.open=p.o[n]);R.scrollTo({left:p.x,behavior:'instant'});scrollTo({top:p.i<0?p.y:q('main section')[p.i].getBoundingClientRect().top+scrollY-p.y,behavior:'instant'});addEventListener('load',()=>history.scrollRestoration='auto',{once:true})}}catch{}})()</script>
 <script>document.querySelector('.th').onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark';try{localStorage.mono=d.theme}catch{}}</script>
 <i id="end"></i>
-</body></html>
+<!--волна--><script>(()=>{
+const b=document.querySelector('.th'),flip=b.onclick,root=document.documentElement;let m,busy=false;
+const load=()=>m??=import(new URL('../assets/talk/theme-wave.js',document.baseURI));
+for(const e of ['pointerenter','focus'])b.addEventListener(e,()=>load().catch(()=>{}),{once:true});
+(window.requestIdleCallback||setTimeout)(()=>load().catch(()=>{}));
+// новая страница должна быть готова сразу: плавные цвета доводим до конца
+const change=()=>{flip.call(b);const o=new ResizeObserver(()=>{o.disconnect();for(const a of document.getAnimations())if(a instanceof CSSTransition)a.finish()});o.observe(root)};
+// пока идёт волна, кнопка занята
+b.onclick=async()=>{if(busy||b.inert)return;busy=true;const next=root.dataset.theme==='dark'?'light':'dark';let ok=false;try{ok=(await load()).sweep(b,next,change)}catch{}busy=false;if(!ok)return flip.call(b);
+// их код держит кнопку ещё секунду после того, как волна ушла с экрана: отпускаем сразу
+new MutationObserver((_,o)=>{if(!root.hasAttribute('data-sweep')){o.disconnect();b.inert=false}}).observe(root,{attributeFilter:['data-sweep']})};
+})()</script><!--/волна--></body></html>
