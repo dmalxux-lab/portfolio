@@ -171,7 +171,7 @@ new MutationObserver((_,o)=>{if(!root.hasAttribute('data-sweep')){o.disconnect()
 const a=document.querySelector('.top a[hreflang]'),root=document.documentElement;
 if(!a||!/^http/.test(location.protocol)||root.classList.contains('env')||root.classList.contains('mv')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const load=()=>import(new URL('assets/talk/theme-wave.js',document.baseURI)),docs={},key=u=>new URL(u,location.href).href.split(/[?#]/)[0];
-const get=u=>docs[u=key(u)]??=fetch(u).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html')).catch(e=>{delete docs[u];throw e});
+const get=u=>docs[u=key(u)]??=fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html')).catch(e=>{delete docs[u];throw e});
 const warm=()=>Promise.all([load(),get(location.href),get(a.href)]).catch(()=>{});
 for(const e of ['pointerenter','focus'])a.addEventListener(e,warm);
 (window.requestIdleCallback||setTimeout)(warm);
@@ -185,9 +185,13 @@ for(const n of new Set([...x.getAttributeNames(),...y.getAttributeNames()])){con
 if(v!==null&&(n==='poster'||n==='src'&&x.nodeName==='IMG'))pre.push(v);
 ops.push(()=>{const on=n==='src'&&z.nodeName==='VIDEO'&&!z.paused;v===null?z.removeAttribute(n):z.setAttribute(n,v);if(on)z.play().catch(()=>{})})}
 kids(x,y,z)};
+const same=(x,c)=>x.nodeName===c.nodeName&&(x.nodeType!==1||x.id===c.id&&(!x.classList.length||[...x.classList].some(k=>c.classList.contains(k))));
 const kids=(x,y,z)=>{let A=[...x.childNodes],B=[...y.childNodes];
 if(A.length===1&&A[0].nodeName==='TEMPLATE'&&z.shadowRoot){kids(A[0].content,B[0].content,z.shadowRoot);return}
-const C=[...z.childNodes].filter(c=>!c.dataset||!('glassSkip'in c.dataset));if(A.length!==B.length||A.length!==C.length)throw 0;A.forEach((c,i)=>walk(c,B[i],C[i]))};
+let C=[...z.childNodes].filter(c=>!c.dataset||!('glassSkip'in c.dataset));
+// расширения браузера вставляют на страницу своё: чужие узлы пропускаем
+if(C.length>A.length){let i=0;C=C.filter(c=>i<A.length&&same(A[i],c)&&++i)}
+if(A.length!==B.length||A.length!==C.length)throw 0;A.forEach((c,i)=>walk(c,B[i],C[i]))};
 kids(from.body,to.body,document.body);return{ops,pre}};
 const turn=(to,ops,url)=>{const S=[...document.querySelectorAll('main section')],i=S.findLastIndex(e=>e.getBoundingClientRect().top<=60),y=i<0?0:S[i].getBoundingClientRect().top;
 ops.forEach(f=>f());root.lang=to.documentElement.lang;document.title=to.title;
@@ -195,7 +199,7 @@ for(const q of ['meta[name=description]','link[hreflang]']){const o=document.hea
 if(i>=0)scrollTo({top:S[i].getBoundingClientRect().top+scrollY-y,behavior:'instant'});
 history.pushState(null,'',url);here=location.pathname};
 a.addEventListener('click',async e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(busy||root.hasAttribute('data-sweep'))return;busy=true;const url=a.href;
-try{const[m,from,to]=await Promise.race([Promise.all([load(),get(location.href),get(url)]),new Promise((_,n)=>setTimeout(n,1500))]),{ops,pre}=plan(from,to);
+try{const[m,from,to]=await Promise.race([Promise.all([load(),get(location.href),get(url)]),new Promise((_,n)=>setTimeout(n,3000))]),{ops,pre}=plan(from,to);
 const ready=Promise.race([Promise.allSettled(pre.map(u=>{const i=new Image;i.src=u;return i.decode()})),new Promise(r=>setTimeout(r,1200))]);
 try{sessionStorage.removeItem('monoPos')}catch{}
 // прошлая волна ещё не отпустила или играть нечем: меняем на месте без эффекта

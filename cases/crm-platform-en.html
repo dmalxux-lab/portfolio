@@ -134,7 +134,16 @@ dialog{position:fixed;inset:0;margin:auto;width:min(1600px,96vw);max-width:none;
 .ps{padding-top:32px}.cas header+.ps{padding-top:20px}.cs .ps>h4{margin:0 0 6px;font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}.ps p+p{margin-top:12px}.cas .ps .gal{margin-top:16px}.ps .rz{margin-top:8px}
 @media(max-width:560px),(min-width:801px) and (max-width:1020px){.cs .pb,.cs .pt-s{grid-template-columns:1fr!important}}
 </style><style>.chn{--c:196px}.pb.p2,.pt-s:not(:has(>:nth-child(3))){grid-template-columns:1fr 1fr}.ps .gal+.gal,.ps .ba+.gal{margin-top:12px}.ps .old-s{margin-top:16px}.cas .path{margin-top:8px}@media(max-width:560px){.chn{--c:164px}.rz .vbar .gain{padding:0 4px;text-align:center}.pb.p2,.pt-s:not(:has(>:nth-child(3))){grid-template-columns:1fr}}</style><h2>Problem</h2><div class="pb"><a href="#case-1" title="Solution: Client"><b>Data scattered across screens</b><span class="x">Accounts and cards opened in separate sections.</span></a><a href="#case-2" title="Solution: Fields"><b>Unnecessary fields</b><span class="x">The right field got lost among unrelated ones.</span></a><a href="#case-3" title="Solution: Communication"><b>Navigation mirrored the database</b><span class="x">The menu knew tables, not the agent’s work.</span></a></div><script>document.querySelectorAll('.pb a').forEach((a,i)=>a.addEventListener('click',e=>{const t=document.getElementById('tab-'+(i+1));if(!t)return;e.preventDefault();t.click();t.focus({preventScroll:true});scrollTo({top:t.closest('section').getBoundingClientRect().top+scrollY-24,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}))</script></section>
-<section><h2>Process</h2><div class="pt"><ol class="pt-s"><li><b>Broke scenarios down by clicks</b><span>How many steps from a client’s message to a reply, and which were unnecessary.</span></li><li><b>Checked the fields with agents</b><span>What to keep and what to drop, without touching the backend.</span></li><li><b>Shipped through a pilot</b><span>The pilot group pointed out what was missing before the full launch.</span></li></ol></div></section>
+<section><h2>Process</h2><div class="pt"><!--линия--><style>
+html:not(.env) .pt-s{gap:0 24px}
+html:not(.env) .pt-s li{position:relative;padding:28px 0 0;border-radius:0;background:none}
+html:not(.env) .pt-s li::before{content:"";position:absolute;left:0;top:6px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+html:not(.env) .pt-s li:not(:last-child)::after{content:"";position:absolute;left:17px;right:-16px;top:10px;height:1px;background:var(--line)}
+@media(max-width:560px),(min-width:801px) and (max-width:1020px){
+html:not(.env) .pt-s li{padding:0 0 20px 28px}html:not(.env) .pt-s li:last-child{padding-bottom:0}
+html:not(.env) .pt-s li:not(:last-child)::after{left:4px;right:auto;top:24px;bottom:2px;width:1px;height:auto}
+}
+</style><!--/линия--><ol class="pt-s"><li><b>Broke scenarios down by clicks</b><span>How many steps from a client’s message to a reply, and which were unnecessary.</span></li><li><b>Checked the fields with agents</b><span>What to keep and what to drop, without touching the backend.</span></li><li><b>Shipped through a pilot</b><span>The pilot group pointed out what was missing before the full launch.</span></li></ol></div></section>
 <section><h2>Solution</h2><style>
 .cas{padding:24px;border-radius:20px;background:var(--card)}.cas:not(.js) article+article{margin-top:48px}.chp{--on:#fff;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-bottom:24px;padding:4px;border-radius:14px;background:var(--cell)}:root:not([data-theme=light]) .chp{--on:#34343a}.chp button{height:36px;min-width:0;padding:0 16px;border:0;border-radius:10px;background:none;color:var(--ink-2);font:500 14px/20px Geist,system-ui,sans-serif;letter-spacing:inherit;white-space:nowrap;cursor:pointer;transition:background .12s,color .12s}.chp button[aria-selected=true]{background:var(--on);color:var(--ink);box-shadow:0 0 0 1px var(--line)}.cas:not(.js) .chp{display:none}.chp button:focus-visible{border-radius:10px}@media(hover:hover){.chp button:hover{color:var(--ink)}}
 .cas header{padding-bottom:20px;border-bottom:1px dashed var(--line)}.cs .cas header h3{margin:0;font-size:20px;line-height:28px;letter-spacing:-.02em}
@@ -171,7 +180,22 @@ w.classList.add('js');go(+sessionStorage.getItem('crm-platform')||0);sessionStor
     </div></section>
 <section><h2>Skills and tools</h2>
     <ul class="skl"><li class="tk1"><a class="tl" href="https://www.figma.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F24E1E" d="M12 0H8a4 4 0 0 0 0 8h4z"/><path fill="#FF7262" d="M12 0h4a4 4 0 0 1 0 8h-4z"/><path fill="#A259FF" d="M12 8H8a4 4 0 0 0 0 8h4z"/><circle cx="16" cy="12" r="4" fill="#1ABCFE"/><path fill="#0ACF83" d="M8 16h4v4a4 4 0 1 1-4-4z"/></svg>Figma</a></li><li>Click-level scenario analysis</li><li>Impact in money</li><li>Temkin Score</li><li>Role-based interfaces</li><li>Legacy without a backend rewrite</li><li>Pilot rollout</li></ul></section>
-<section><h2>Next case</h2><a class="nx" href="design-service-e-en"><img src="../assets/covers/straight/service-e-en.webp" alt=""><span class="nm"><b>Service E</b><span>Document signing and encryption</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></section>
+<section><h2>Next case</h2><!--дальше--><style>.nxt{position:relative;width:100%;transition:background .2s}.cs .nxt h3{margin:0;line-height:20px}.nxt .ct a{position:absolute;inset:0;width:auto;height:auto;border-radius:20px;background:none}@media(min-width:801px){.nxt{display:flex;align-items:center}.nxt>:first-child{flex:none;width:280px}.nxt .ct{flex:1;padding:0 14px 0 20px}.cs .nxt h3{font-size:18px;line-height:24px}}@media(hover:hover){.nxt:hover{background:color-mix(in srgb,var(--ink) 6%,var(--card))}}</style><div class="it nxt has-cover" id="service-e"><a class="cover-link" href="design-service-e-en" aria-label="Service E, open case study">
+      <video class="cover" style="--bg:#e2dafb" muted loop playsinline preload="none" poster="../assets/covers/straight/service-e-en.webp" src="../assets/covers/straight/service-e-en.mp4" aria-label="A failed run opens from the list and its log streams like a terminal: 11 of 14 documents signed, 3 failed"></video>
+    </a><div class="ct"><div><h3>Service E</h3><p>Document signing and encryption</p></div><a href="design-service-e-en" tabindex="-1" aria-hidden="true"></a></div></div><script>(()=>{
+// играет одна обложка, та что ближе к центру экрана: один проход, потом стоит на целом экране. По наведению проигрывается ещё раз
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const all=[...document.querySelectorAll('.cover')];let now=null,wait=0,tick=0;
+all.forEach(v=>{v.loop=false;v.closest('.has-cover').addEventListener('mouseenter',()=>{if(v===now&&v.ended)v.play().catch(()=>{})})});
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.preload='auto';near.unobserve(e.target)}}),{rootMargin:'150% 0px'});
+// ушла с экрана: в следующий раз начнёт сначала
+const gone=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.target.currentTime)e.target.currentTime=0}));
+all.forEach(v=>{near.observe(v);gone.observe(v)});
+const pick=()=>{tick=0;const h=innerHeight;let best=null,d=h*.4;
+  for(const v of all){const r=v.getBoundingClientRect(),x=Math.abs((r.top+r.bottom)/2-h/2);if(r.height&&!v.closest("[data-far]")&&x<d){d=x;best=v}}
+  if(best===now)return;now?.pause();now=best;clearTimeout(wait);if(best)wait=setTimeout(()=>{if(!best.ended)best.play().catch(()=>{})},250)};
+const ask=()=>{tick||=requestAnimationFrame(pick)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('covers',ask);ask();
+})()</script><!--/дальше--></section>
 </main></div>
 <dialog aria-label="Screen view"><img alt=""></dialog>
 <script>(()=>{const d=document.querySelector('dialog'),m=d.querySelector('img');let g=[],i=0;const show=()=>{m.src=g[i].src;m.alt=g[i].alt};
@@ -199,7 +223,7 @@ new MutationObserver((_,o)=>{if(!root.hasAttribute('data-sweep')){o.disconnect()
 const a=document.querySelector('.top a[hreflang]'),root=document.documentElement;
 if(!a||!/^http/.test(location.protocol)||root.classList.contains('env')||root.classList.contains('mv')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const load=()=>import(new URL('../assets/talk/theme-wave.js',document.baseURI)),docs={},key=u=>new URL(u,location.href).href.split(/[?#]/)[0];
-const get=u=>docs[u=key(u)]??=fetch(u).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html')).catch(e=>{delete docs[u];throw e});
+const get=u=>docs[u=key(u)]??=fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html')).catch(e=>{delete docs[u];throw e});
 const warm=()=>Promise.all([load(),get(location.href),get(a.href)]).catch(()=>{});
 for(const e of ['pointerenter','focus'])a.addEventListener(e,warm);
 (window.requestIdleCallback||setTimeout)(warm);
@@ -213,9 +237,13 @@ for(const n of new Set([...x.getAttributeNames(),...y.getAttributeNames()])){con
 if(v!==null&&(n==='poster'||n==='src'&&x.nodeName==='IMG'))pre.push(v);
 ops.push(()=>{const on=n==='src'&&z.nodeName==='VIDEO'&&!z.paused;v===null?z.removeAttribute(n):z.setAttribute(n,v);if(on)z.play().catch(()=>{})})}
 kids(x,y,z)};
+const same=(x,c)=>x.nodeName===c.nodeName&&(x.nodeType!==1||x.id===c.id&&(!x.classList.length||[...x.classList].some(k=>c.classList.contains(k))));
 const kids=(x,y,z)=>{let A=[...x.childNodes],B=[...y.childNodes];
 if(A.length===1&&A[0].nodeName==='TEMPLATE'&&z.shadowRoot){kids(A[0].content,B[0].content,z.shadowRoot);return}
-const C=[...z.childNodes].filter(c=>!c.dataset||!('glassSkip'in c.dataset));if(A.length!==B.length||A.length!==C.length)throw 0;A.forEach((c,i)=>walk(c,B[i],C[i]))};
+let C=[...z.childNodes].filter(c=>!c.dataset||!('glassSkip'in c.dataset));
+// расширения браузера вставляют на страницу своё: чужие узлы пропускаем
+if(C.length>A.length){let i=0;C=C.filter(c=>i<A.length&&same(A[i],c)&&++i)}
+if(A.length!==B.length||A.length!==C.length)throw 0;A.forEach((c,i)=>walk(c,B[i],C[i]))};
 kids(from.body,to.body,document.body);return{ops,pre}};
 const turn=(to,ops,url)=>{const S=[...document.querySelectorAll('main section')],i=S.findLastIndex(e=>e.getBoundingClientRect().top<=60),y=i<0?0:S[i].getBoundingClientRect().top;
 ops.forEach(f=>f());root.lang=to.documentElement.lang;document.title=to.title;
@@ -223,7 +251,7 @@ for(const q of ['meta[name=description]','link[hreflang]']){const o=document.hea
 if(i>=0)scrollTo({top:S[i].getBoundingClientRect().top+scrollY-y,behavior:'instant'});
 history.pushState(null,'',url);here=location.pathname};
 a.addEventListener('click',async e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(busy||root.hasAttribute('data-sweep'))return;busy=true;const url=a.href;
-try{const[m,from,to]=await Promise.race([Promise.all([load(),get(location.href),get(url)]),new Promise((_,n)=>setTimeout(n,1500))]),{ops,pre}=plan(from,to);
+try{const[m,from,to]=await Promise.race([Promise.all([load(),get(location.href),get(url)]),new Promise((_,n)=>setTimeout(n,3000))]),{ops,pre}=plan(from,to);
 const ready=Promise.race([Promise.allSettled(pre.map(u=>{const i=new Image;i.src=u;return i.decode()})),new Promise(r=>setTimeout(r,1200))]);
 try{sessionStorage.removeItem('monoPos')}catch{}
 // прошлая волна ещё не отпустила или играть нечем: меняем на месте без эффекта
